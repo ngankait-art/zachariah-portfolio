@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Research portfolio of Kai Tik Ngan (Zachariah), featuring plasma modeling, fusion magnet materials, and alloy irradiation.">
+<title>Kai Tik Ngan (Zachariah) | Research Portfolio</title>
+<link href="portfolio.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="container nav-row">
+    <a class="brand" href="./">Kai Tik Ngan <span>(Zachariah)</span></a>
+    <nav aria-label="Portfolio"><a href="#research">Research</a><a href="#preprints">Preprints</a><a href="#publications">Publications</a><a href="#video">Video</a></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <!-- Website layout adapted from the Blue Square Research Project Poster in Adobe Express. -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="label">Research portfolio</p>
+        <h1>Kai Tik Ngan <span>(Zachariah)</span></h1>
+        <p class="intro">I develop models for low-temperature plasmas and study how irradiation changes materials used in fusion systems.</p>
+        <a class="btn primary-link" href="#research">Explore my research</a>
+      </div>
+      <aside class="hero-note" aria-label="Research background">
+        <p class="label">Research background</p>
+        <p><strong>Illinois Plasma Institute</strong><br>Plasma modeling and scientific machine learning</p>
+        <p><strong>UC Berkeley</strong><br>MEng, Nuclear Engineering</p>
+        <p><strong>City University of Hong Kong</strong><br>BEng, Nuclear and Risk Engineering</p>
+      </aside>
+    </div>
+  </section>
+  <section class="container section" id="research">
+    <h2>Selected research</h2>
+    <div class="research-board">
+      <div class="projects research-projects">
+        <article class="card project" id="plasma-work">
+          <div class="card-body">
+            <p class="label">Illinois Plasma Institute</p>
+            <h3>A hybrid model for plasma etching</h3>
+            <p>I helped develop a Python model for an SF₆/Ar plasma etcher. The study coupled global plasma chemistry with two-dimensional electromagnetic fields and species transport. Our team compared predicted fluorine trends with wafer measurements.</p>
+            <a href="https://doi.org/10.1088/1361-6463/ae9f67">Read the published paper</a>
+          </div>
+        </article>
+        <article class="card project" id="berkeley-work">
+          <div class="card-body">
+            <p class="label">UC Berkeley · MEng capstone</p>
+            <h3>Helium irradiation in fusion magnet materials</h3>
+            <p>I used SRIM to estimate helium-ion penetration in candidate solders for REBCO-based magnets. I also helped prepare specimens and examine their morphology and composition.</p>
+            <figure class="project-figure capstone-figure">
+              <a class="figure-link" href="figures/rebco-afm.png" aria-label="Open full-size REBCO atomic force microscopy figure">
+                <img src="figures/rebco-afm.png" width="959" height="541" loading="lazy" alt="Atomic force microscopy height profiles and topography for two helium-implanted REBCO tape samples.">
+              </a>
+              <figcaption>Atomic force microscopy of two REBCO tapes implanted at 6 × 10¹⁷ helium ions/cm². Figure 13 from the follow-on study by <a href="https://doi.org/10.1063/5.0263824">Reis et al. (2025)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The study acknowledges my research support.</figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="card project" id="cityu-work">
+          <div class="card-body">
+            <p class="label">City University of Hong Kong · Final-year project</p>
+            <h3>Helium bubbles at alloy phase boundaries</h3>
+            <p>I prepared cross sections by focused ion beam milling and used electron microscopy to measure bubble size and distribution. At 700 °C, I observed bubbles concentrated along FCC–Laves phase boundaries.</p>
+            <figure class="project-figure">
+              <a class="figure-link" href="figures/cityu-tem-700c.png" aria-label="Open full-size CityU transmission electron micrograph">
+                <img src="figures/cityu-tem-700c.png" width="534" height="363" loading="lazy" alt="TEM micrograph of a two-phase alloy irradiated at 700 degrees Celsius. Small helium bubbles line the interfaces. A 50-nanometer scale bar appears at bottom left.">
+              </a>
+              <figcaption>TEM micrograph of FeCoNiCrNb₀.₅ after 2 MeV helium-ion irradiation at 700 °C. Panel from my CityU final-year presentation, slide 18. Scale bar: 50 nm.</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+      <aside class="validation-board" aria-label="Figures for the plasma-etcher model">
+        <h3>Plasma reactor cross-section</h3>
+        <figure class="project-figure">
+          <a class="figure-link" href="figures/reactor-cross-section.png" aria-label="Open full-size published plasma reactor schematic">
+            <img src="figures/reactor-cross-section.png" width="788" height="554" alt="Published dimensioned cross-section of the T-shaped plasma reactor. An RF coil surrounds the quartz source above a wider processing chamber and wafer.">
+          </a>
+          <figcaption>Published schematic of the inductively coupled plasma source and wafer chamber used in the model. Figure 1 from <a href="https://doi.org/10.1088/1361-6463/ae9f67">Abdelghany, Ngan and Qerimi (2026)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+        </figure>
+        <h3 class="validation-heading">Surrogate validation</h3>
+        <figure class="validation">
+          <div class="validation-grid">
+            <div>
+              <a class="figure-link" href="figures/fluorine-density.png" aria-label="Open full-size atomic fluorine plot"><img src="figures/fluorine-density.png" width="696" height="522" loading="lazy" alt="Scatter plot of surrogate versus solver log density for atomic fluorine on held-out cases."></a>
+              <p>Atomic fluorine (F)</p>
+            </div>
+            <div>
+              <a class="figure-link" href="figures/sulfur-hexafluoride-density.png" aria-label="Open full-size sulfur hexafluoride plot"><img src="figures/sulfur-hexafluoride-density.png" width="696" height="522" loading="lazy" alt="Scatter plot of surrogate versus solver log density for sulfur hexafluoride on held-out cases."></a>
+              <p>Sulfur hexafluoride (SF₆)</p>
+            </div>
+          </div>
+          <figcaption>Surrogate predictions compared with numerical solver values on held-out cases. Figure 21 panels from <a href="https://doi.org/10.1088/1361-6463/ae9f67">Abdelghany, Ngan and Qerimi (2026)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+        </figure>
+        <div class="result">
+          <p class="label">Electron temperature benchmark</p>
+          <p class="metric">0.41%</p>
+          <p>Median relative error in effective electron temperature across 168 numerical reference cases.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section class="container section preprints-section" id="preprints">
+    <h2>Review preprints</h2>
+    <div class="projects">
+      <article class="card project" id="printability-work">
+        <div class="card-body">
+          <p class="label">Coauthored SSRN preprint · 2026</p>
+          <h3>Additive manufacturing of nuclear structural materials</h3>
+          <p>We reviewed how five additive manufacturing processes shape the microstructure and printability of structural materials for nuclear service.</p>
+          <figure class="project-figure">
+            <a class="figure-link" href="figures/am-graphical-abstract.png" aria-label="Open full-size preprint graphical abstract">
+              <img src="figures/am-graphical-abstract.png" width="1065" height="424" loading="lazy" alt="Graphical abstract linking five additive manufacturing process families and ten nuclear material classes to a four-step qualification framework.">
+            </a>
+            <figcaption>Original graphical abstract from the author-posted version of Mahrous et al. (2026). It summarizes the review’s process-to-qualification framework.</figcaption>
+          </figure>
+          <a href="https://doi.org/10.2139/ssrn.7095098">Read the preprint</a>
+        </div>
+      </article>
+      <article class="card project" id="qualification-work">
+        <div class="card-body">
+          <p class="label">Coauthored SSRN preprint · 2026</p>
+          <h3>Irradiation behavior and qualification of printed nuclear materials</h3>
+          <p>We reviewed irradiation damage in printed structural alloys and refractory high-entropy alloys, and where the evidence is still too limited for qualification.</p>
+          <figure class="project-figure">
+            <ol class="evidence-schematic" aria-label="Literature synthesis schematic for irradiation qualification">
+              <li><strong>Starting microstructure</strong><span>Dislocation networks, cellular boundaries and interfaces</span></li>
+              <li><strong>Irradiation response</strong><span>Defect evolution, swelling, hardening and helium effects</span></li>
+              <li><strong>Qualification evidence</strong><span>Ion and proton studies alongside reactor-spectrum neutron data</span></li>
+            </ol>
+            <figcaption>Literature synthesis schematic based on <a href="https://doi.org/10.2139/ssrn.7383499">Abdelghany et al. (2026)</a>. The diagram summarizes the review rather than presenting measured data.</figcaption>
+          </figure>
+          <a href="https://doi.org/10.2139/ssrn.7383499">Read the preprint</a>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="container section lower-grid">
+    <div id="publications">
+      <h2>Publications</h2>
+      <ul class="publications">
+        <li><a href="https://doi.org/10.1088/1361-6463/ae9f67">Hybrid global–2D model for SF₆/Ar plasma etchers</a><span>Journal of Physics D: Applied Physics · 2026</span></li>
+      </ul>
+      <a href="https://scholar.google.com/citations?user=MtrVfGwAAAAJ">Google Scholar profile</a>
+    </div>
+    <div id="video" class="video-panel">
+      <h2>Research video</h2>
+      <p>A short walkthrough of my plasma-modeling work is in preparation.</p>
+      <!-- Replace the note with a captioned video embed when the recording is ready. -->
+    </div>
+  </section>
+</main>
+<footer class="masthead"><div class="container">Kai Tik Ngan (Zachariah)</div></footer>
+</body>
+</html>
