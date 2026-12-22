@@ -87,3 +87,33 @@
 .demo-caveat{font-size:13px;border-left:2px solid var(--accent);background:var(--soft);padding:12px}
 @media(max-width:970px){.hero-grid{gap:25px}.hero h1{font-size:52px}.film-details{flex-direction:column;align-items:flex-start}}
 @media(max-width:720px){.hero{padding:35px 0}.hero-grid{grid-template-columns:1fr;gap:22px}.hero h1{font-size:46px}.hero-film{grid-row:1}.hero-grid>div{grid-row:2}.film-details{flex-direction:row;align-items:center}.demo-showcase{grid-template-columns:1fr;gap:18px}.demo-showcase .demo{justify-self:stretch}.film-kicker{font-size:10px}.film-time{font-size:10px}}
+
+/* Opening film: edge-to-edge video, followed by the academic profile. */
+.opening-film{width:100%;margin:0;border:0;border-radius:0;box-shadow:none;background:#000;color:#eaf4fb}
+.opening-film .film-screen{width:100%;aspect-ratio:16/9;background:#000}
+.opening-film .film-screen video{display:block;width:100%;height:100%;object-fit:contain}
+.opening-film .film-details{padding:22px 0 25px;gap:24px;align-items:center}
+.opening-film .film-details h2{font-size:clamp(21px,2.3vw,29px);margin:0 0 6px}
+.opening-film .film-details p{font-size:clamp(14px,1.3vw,17px);line-height:1.55;max-width:800px;color:#c1d3e4}
+.profile-section{padding:68px 0 64px}
+.profile-section .hero-grid{display:block;max-width:850px}
+.profile-section .hero-grid>div{grid-row:auto}
+.profile-section .hero .lead,.profile-section .lead{max-width:740px}
+.profile-section .hero-portrait{width:100px;height:100px}
+@media(max-width:720px){
+  .opening-film .film-details{padding:18px 0 21px;gap:12px;align-items:flex-start}
+  .opening-film .film-details h2{font-size:20px}
+  .opening-film .film-toggle{font-size:12px;padding:7px 10px}
+  .profile-section{padding:38px 0}
+  .profile-section .hero-portrait{width:76px;height:76px}
+}
+
+/* Keep the round Berkeley seal uncropped and legible. */
+.logo-row .school-logo{height:231px;display:grid;place-items:center}
+.logo-row .school-logo img{position:static;width:100%;height:110px;object-fit:contain}
+.logo-row .school:nth-child(3) .school-logo img{position:static;width:min(215px,100%);height:auto;max-height:215px;object-fit:contain}
+@media(max-width:840px){
+ .logo-row{grid-template-columns:1fr!important}
+ .logo-row .school-logo{height:120px;max-width:320px}
+ .logo-row .school:nth-child(3) .school-logo{height:231px}
+}
