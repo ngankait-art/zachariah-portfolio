@@ -155,3 +155,8 @@
 [data-theme="dark"] .chinese-name img{filter:none}
 @media(max-width:720px){.chinese-name img{height:66px}}
 @media(max-width:420px){.chinese-name img{height:58px}}
+
+/* Three-script personal seal, sized so the smaller lettering remains legible. */
+.chinese-name img{height:clamp(103px,9vw,130px);width:auto}
+@media(max-width:720px){.chinese-name img{height:95px}}
+@media(max-width:420px){.chinese-name img{height:80px}}
