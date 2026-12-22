@@ -1,9 +1,217 @@
-(()=>{const film=document.getElementById('hero-film'),filmToggle=document.getElementById('film-toggle');const syncFilm=()=>{filmToggle.textContent=film.paused?'Play animation':'Pause animation';filmToggle.setAttribute('aria-label',film.paused?'Play featured animation':'Pause featured animation')};film.addEventListener('play',syncFilm);film.addEventListener('pause',syncFilm);filmToggle.onclick=()=>{if(film.paused)film.play().catch(syncFilm);else film.pause()};if(!matchMedia('(prefers-reduced-motion: reduce)').matches){film.muted=true;film.play().catch(syncFilm)}else{film.pause()}syncFilm();
-const canvas=document.getElementById('plasma'),ctx=canvas.getContext('2d'),p=document.getElementById('power'),s=document.getElementById('spread'),pV=document.getElementById('powerVal'),sV=document.getElementById('spreadVal'),m=document.getElementById('motion');let mode='density',paused=matchMedia('(prefers-reduced-motion: reduce)').matches,phase=0,frame=0;
-const map=[[14,23,40],[49,43,70],[112,48,54],[186,82,49],[239,159,69],[255,234,174]];
-function color(v){v=Math.max(0,Math.min(.999,v));let t=v*(map.length-1),i=Math.floor(t),f=t-i;return 'rgb('+map[i].map((a,j)=>Math.round(a+(map[i+1][j]-a)*f)).join(',')+')'}
-function draw(){let W=canvas.width,H=canvas.height;ctx.clearRect(0,0,W,H);ctx.fillStyle='#151b27';ctx.fillRect(0,0,W,H);const cx=320,top=59,joint=208,bottom=378;ctx.save();ctx.beginPath();ctx.moveTo(237,top);ctx.lineTo(403,top);ctx.lineTo(403,joint);ctx.lineTo(509,joint);ctx.lineTo(509,bottom);ctx.lineTo(131,bottom);ctx.lineTo(131,joint);ctx.lineTo(237,joint);ctx.closePath();ctx.clip();const drive=+p.value/100, spread=+s.value/100;for(let y=top;y<bottom;y+=4){for(let x=130;x<510;x+=4){let r=(x-cx)/190,z=(y-top)/(bottom-top),center=mode==='density'?.40:.24;let sigR=.25+spread*.41,sigZ=.18+spread*.25;let base=Math.exp(-Math.pow(r/sigR,2)-Math.pow((z-center)/sigZ,2));let shoulder=.25*Math.exp(-Math.pow((Math.abs(r)-.45)/.28,2)-Math.pow((z-.58)/.22,2));let wave=.017*Math.sin(phase*2+y*.035+x*.012);let v=(base+shoulder)*(.45+drive*.55)+wave;ctx.fillStyle=color(v);ctx.fillRect(x,y,4.8,4.8)}}ctx.globalAlpha=.16;ctx.strokeStyle='#f4dfc7';ctx.lineWidth=1;for(let x=140;x<=510;x+=20){ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bottom);ctx.stroke()}for(let y=top;y<bottom;y+=20){ctx.beginPath();ctx.moveTo(130,y);ctx.lineTo(510,y);ctx.stroke()}ctx.globalAlpha=.9;for(let k=0;k<18;k++){let a=k*2.399, radius=30+14*(k%5), xx=cx+Math.cos(a+phase*.2)*radius,yy=140+Math.sin(a+phase*.2)*65;ctx.fillStyle='#fff1ce';ctx.beginPath();ctx.arc(xx,yy,1.2,0,Math.PI*2);ctx.fill()}ctx.restore();
-ctx.strokeStyle='#baa99b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(237,top);ctx.lineTo(403,top);ctx.lineTo(403,joint);ctx.lineTo(509,joint);ctx.lineTo(509,bottom);ctx.lineTo(131,bottom);ctx.lineTo(131,joint);ctx.lineTo(237,joint);ctx.closePath();ctx.stroke();
-ctx.strokeStyle='#c59e85';ctx.lineWidth=6;for(let y=82;y<=174;y+=23){ctx.beginPath();ctx.moveTo(220,y);ctx.lineTo(229,y);ctx.moveTo(411,y);ctx.lineTo(420,y);ctx.stroke()}ctx.strokeStyle='#eee1d4';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(202,363);ctx.lineTo(438,363);ctx.stroke();ctx.font='12px ui-monospace,monospace';ctx.fillStyle='#e2c4b1';ctx.fillText('RF coils',115,113);ctx.fillText('Quartz source',431,67);ctx.fillText('Wafer',444,356);ctx.fillText('r',553,391);ctx.fillText('z',83,48);ctx.strokeStyle='#998d85';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(99,56);ctx.lineTo(99,391);ctx.lineTo(546,391);ctx.stroke();ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(cx,top);ctx.lineTo(cx,bottom);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#dcc7b7';ctx.fillText(mode==='density'?'NORMALIZED ELECTRON DENSITY':'NORMALIZED ELECTRON ENERGY',128,28)}
-function update(){pV.value=p.value+'%';sV.value=s.value+'%';draw()}p.oninput=update;s.oninput=update;document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()});function syncMotion(){m.textContent=paused?'Resume animation':'Pause animation';m.setAttribute('aria-pressed',String(paused))}m.onclick=()=>{paused=!paused;syncMotion();if(!paused)loop()};function loop(){if(paused)return;frame=requestAnimationFrame(()=>{phase+=.04;draw();loop()})}syncMotion();update();loop();
+/* Zachariah Ngan, research portfolio. Everything here is an enhancement:
+   without it the pages still read in full and the film has native controls. */
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const stillness = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
+
+  /* Masthead: menu on small screens, research panel, name once the top tier has scrolled away */
+  const header = $('.site-header'), menu = $('.menu-button'), fields = $('.fields');
+  const setMenu = open => {
+    header.classList.toggle('menu-open', open);
+    menu.setAttribute('aria-expanded', String(open));
+    menu.textContent = open ? 'Close' : 'Menu';
+  };
+  menu.addEventListener('click', () => setMenu(!header.classList.contains('menu-open')));
+  $$('.site-nav a').forEach(a => a.addEventListener('click', () => { setMenu(false); fields.open = false; }));
+  document.addEventListener('click', e => { if (fields.open && !fields.contains(e.target)) fields.open = false; });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (fields.open) { fields.open = false; $('summary', fields).focus(); }
+    else if (header.classList.contains('menu-open')) { setMenu(false); menu.focus(); }
+  });
+  fields.addEventListener('focusout', e => { if (e.relatedTarget && !fields.contains(e.relatedTarget)) fields.open = false; });
+  const markStuck = () => header.classList.toggle('is-stuck', scrollY > 60);
+  addEventListener('scroll', markStuck, { passive: true });
+  markStuck();
+
+  /* Story pages: mark the section being read */
+  const sectionLinks = $$('.story-nav a');
+  if (sectionLinks.length) {
+    const targets = sectionLinks.map(a => $(a.getAttribute('href')));
+    const mark = () => {
+      const line = innerHeight * .34;
+      let now = 0;
+      targets.forEach((t, i) => { if (t.getBoundingClientRect().top <= line) now = i; });
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) now = targets.length - 1;
+      sectionLinks.forEach((a, i) => i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    };
+    addEventListener('scroll', mark, { passive: true });
+    mark();
+  }
+
+  const opening = $('.opening');
+  if (opening) film(opening);
+  const canvas = $('canvas#plasma');
+  if (canvas) reactor(canvas);
+
+  /* Opening film ---------------------------------------------------------- */
+  function film(section) {
+    const video = $('#hero-film'), box = $('.film'), bar = $('.film-bar'), copy = $('.opening-copy');
+    const toggle = $('#film-toggle'), seek = $('#film-seek'), time = $('#film-time'), step = $('#film-step'), full = $('#film-full');
+    const steps = $$('.film-notes li').map(li => ({ t: +$('button', li).dataset.t, text: $('span', li).textContent, button: $('button', li) }));
+    const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    const length = () => video.duration || 190;
+
+    video.removeAttribute('controls');
+    bar.hidden = false;
+
+    const syncPlay = () => { toggle.textContent = video.paused ? 'Play' : 'Pause'; toggle.setAttribute('aria-label', (video.paused ? 'Play' : 'Pause') + ' the animation'); };
+    const syncTime = () => {
+      const t = video.currentTime;
+      seek.value = t; seek.style.setProperty('--fill', (t / length() * 100) + '%');
+      seek.setAttribute('aria-valuetext', clock(t) + ' of ' + clock(length()));
+      time.textContent = clock(t) + ' / ' + clock(length());
+      const now = steps.filter(s => s.t <= t + .05).pop() || steps[0];
+      if (step.textContent !== now.text) step.textContent = now.text;
+    };
+    const play = () => video.play().catch(syncPlay);
+    toggle.addEventListener('click', () => video.paused ? play() : video.pause());
+    ['play', 'pause'].forEach(e => video.addEventListener(e, syncPlay));
+    ['timeupdate', 'seeked', 'loadedmetadata'].forEach(e => video.addEventListener(e, syncTime));
+    seek.addEventListener('input', () => { video.currentTime = +seek.value; syncTime(); });
+    full.addEventListener('click', () => (video.requestFullscreen || video.webkitEnterFullscreen).call(video));
+    steps.forEach(s => s.button.addEventListener('click', () => { video.currentTime = s.t; play(); showWhole(); }));
+
+    /* Open on the rotating plasma, close to the poster frame, then loop from the start. */
+    let started = false;
+    const begin = () => { if (started || stillness.matches) return; started = true; video.muted = true; video.currentTime = 162; play(); };
+    video.readyState ? begin() : video.addEventListener('loadedmetadata', begin, { once: true });
+    syncPlay(); syncTime();
+
+    /* Pinned reveal. The film starts whole but smaller, beside the title, its left edge
+       feathered. Scrolling lifts the title away, clears the feather and brings the film
+       to the full stage, where it holds before the page moves on. */
+    const roomy = matchMedia('(min-width: 1000px) and (min-height: 600px)');
+    let pinned = false, g = null, queued = false;
+    const ease = t => t * t * (3 - 2 * t);
+
+    const measure = () => {
+      const css = getComputedStyle(document.documentElement);
+      const nav = parseFloat(css.getPropertyValue('--nav')), tier = parseFloat(css.getPropertyValue('--tier'));
+      const W = section.clientWidth, H = innerHeight - nav, barH = 88;
+      const endW = Math.min(W - 48, (H - barH - 20) * 16 / 9), endH = endW * 9 / 16;
+      const seen = H - tier;                                  // height visible before the page has moved
+      const startW = Math.min(W * .61, (seen - barH - 40) * 16 / 9), startH = startW * 9 / 16;
+      g = { run: innerHeight * .62,
+        end: { x: (W - endW) / 2, y: Math.max(10, (H - barH - endH) / 2), w: endW },
+        start: { x: W - startW - Math.max(16, W * .012), y: Math.max(16, (seen - barH - startH) / 2 + 8), w: startW } };
+      box.style.width = endW + 'px';
+    };
+    const paint = () => {
+      queued = false;
+      if (!pinned) return;
+      const p = clamp(scrollY / g.run), e = ease(p), mix = (a, b) => a + (b - a) * e;
+      const x = mix(g.start.x, g.end.x), y = mix(g.start.y, g.end.y), w = mix(g.start.w, g.end.w);
+      box.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${w / g.end.w})`;
+      const veil = clamp(1 - p / .55);
+      box.style.maskImage = box.style.webkitMaskImage = veil > 0
+        ? `linear-gradient(90deg, rgb(0 0 0 / ${1 - .7 * veil}) 0%, #000 ${13 * veil}%)` : 'none';
+      bar.style.width = w + 'px';
+      bar.style.transform = `translate3d(${x}px, ${y + w * 9 / 16 + 4}px, 0)`;
+      const gone = clamp(p / .36);
+      copy.style.opacity = 1 - gone;
+      copy.style.transform = `translate3d(${-60 * ease(gone)}px, ${-90 * ease(gone)}px, 0)`;
+      copy.style.pointerEvents = gone > .6 ? 'none' : '';
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+    const arrange = () => {
+      const want = roomy.matches && !stillness.matches;
+      if (want !== pinned) {
+        pinned = want;
+        section.classList.toggle('is-pinned', pinned);
+        if (!pinned) [box, bar, copy].forEach(el => el.removeAttribute('style'));
+      }
+      if (pinned) { measure(); paint(); }
+    };
+    function showWhole() {
+      const top = pinned ? g.run + 4 : box.getBoundingClientRect().top + scrollY - 70;
+      scrollTo({ top, behavior: stillness.matches ? 'auto' : 'smooth' });
+    }
+    $('#film-whole').addEventListener('click', e => { e.preventDefault(); showWhole(); });
+    copy.addEventListener('focusin', () => { if (pinned && scrollY > g.run * .3 && copy.matches(':has(:focus-visible)')) scrollTo({ top: 0 }); });
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', arrange);
+    roomy.addEventListener('change', arrange);
+    stillness.addEventListener('change', () => { if (stillness.matches) video.pause(); arrange(); });
+    arrange();
+  }
+
+  /* Illustrative reactor ----------------------------------------------------
+     Outline follows Fig. 1 of the 2026 paper, in millimetres. The field is
+     synthetic: a smooth shape that vanishes at the walls, not a solution.  */
+  function reactor(canvas) {
+    const ctx = canvas.getContext('2d'), drive = $('#power'), spread = $('#spread'), motion = $('#motion');
+    const TUBE = 38, HALF = 157, FLOOR = 0, SHOULDER = 50, TOP = 200;
+    const ramp = [[14, 23, 40], [49, 43, 70], [112, 48, 54], [186, 82, 49], [239, 159, 69], [255, 234, 174]];
+    const shade = v => { const t = clamp(v, 0, .999) * (ramp.length - 1), i = Math.floor(t), f = t - i; return ramp[i].map((a, k) => a + (ramp[i + 1][k] - a) * f); };
+    const GW = 158, GH = 101, grid = document.createElement('canvas');
+    grid.width = GW; grid.height = GH;
+    const gctx = grid.getContext('2d'), pixels = gctx.createImageData(GW, GH);
+    let mode = 'density', paused = stillness.matches, phase = 0, visible = false, running = false;
+
+    const wall = (r, z) => { // distance to the nearest wall inside the outline
+      const a = Math.abs(r);
+      if (z > SHOULDER) return a < TUBE ? Math.min(TUBE - a, TOP - z) : -1;
+      const roof = a < TUBE ? Math.hypot(TUBE - a, SHOULDER - z) : SHOULDER - z;
+      return Math.min(HALF - a, z - FLOOR, roof);
+    };
+    const field = (r, z, power, wide) => {
+      const d = wall(r, z); if (d < 0) return 0;
+      const a = Math.abs(r), edge = 1 - Math.exp(-d / (mode === 'density' ? 9 : 2.4));
+      let v;
+      if (mode === 'density') {
+        const core = Math.exp(-(((z - 158) / (34 + 46 * wide)) ** 2));
+        const plume = .62 * Math.exp(-((a / (34 + 88 * wide)) ** 2) - (((z - 46) / (34 + 40 * wide)) ** 2));
+        v = Math.max(core, plume) * .5 + (core + plume) * .42;
+      } else {
+        const skin = Math.exp(-(((a - 31) / (9 + 16 * wide)) ** 2) - (((z - 170) / (30 + 24 * wide)) ** 2));
+        v = .34 + .62 * skin - .14 * (1 - z / TOP);
+      }
+      return edge * v * (.35 + .65 * power) * (1 + .028 * Math.sin(phase + z * .045) );
+    };
+    const draw = () => {
+      const cssW = canvas.clientWidth || 640, small = cssW < 520, ratio = Math.min(devicePixelRatio || 1, 2);
+      const cssH = Math.round(cssW * (small ? .84 : .66));
+      if (canvas.width !== Math.round(cssW * ratio)) { canvas.width = Math.round(cssW * ratio); canvas.height = Math.round(cssH * ratio); }
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+      const padX = small ? 18 : 70, s = Math.min((cssW - 2 * padX) / (2 * HALF), (cssH - 84) / TOP);
+      const cx = cssW / 2, base = (cssH + TOP * s) / 2 + 4, X = r => cx + r * s, Y = z => base - z * s;
+      const power = drive.value / 100, wide = spread.value / 100;
+      for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+        const c = shade(field((i / (GW - 1) * 2 - 1) * HALF, TOP * (1 - j / (GH - 1)), power, wide)), k = (j * GW + i) * 4;
+        pixels.data[k] = c[0]; pixels.data[k + 1] = c[1]; pixels.data[k + 2] = c[2]; pixels.data[k + 3] = 255;
+      }
+      gctx.putImageData(pixels, 0, 0);
+      const outline = () => { ctx.beginPath(); [[-TUBE, TOP], [TUBE, TOP], [TUBE, SHOULDER], [HALF, SHOULDER], [HALF, 0], [-HALF, 0], [-HALF, SHOULDER], [-TUBE, SHOULDER]].forEach(([r, z], i) => i ? ctx.lineTo(X(r), Y(z)) : ctx.moveTo(X(r), Y(z))); ctx.closePath(); };
+      ctx.save(); outline(); ctx.clip(); ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(grid, X(-HALF), Y(TOP), 2 * HALF * s, TOP * s); ctx.restore();
+      ctx.strokeStyle = '#c9ced4'; ctx.lineWidth = 1.5; outline(); ctx.stroke();
+      ctx.fillStyle = '#e07a3e';
+      for (let k = 0; k < 6; k++) [-1, 1].forEach(side => { ctx.beginPath(); ctx.arc(X(side * 45), Y(195 - k * 10), Math.max(2, 2.7 * s), 0, 7); ctx.fill(); });
+      ctx.fillStyle = '#e8eaed'; ctx.fillRect(X(-75), Y(25), 150 * s, Math.max(2.5, 2.2 * s));
+      ctx.setLineDash([3, 5]); ctx.strokeStyle = 'rgb(255 255 255 / .35)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(cx, Y(TOP) - 12); ctx.lineTo(cx, base + 12); ctx.stroke(); ctx.setLineDash([]);
+      ctx.font = `${small ? 13 : 15}px "Hanken Grotesk", sans-serif`; ctx.fillStyle = '#cfd5db';
+      ctx.textAlign = 'left'; ctx.fillText('RF coils', X(45) + 16, Y(168)); ctx.fillText('Quartz tube', X(TUBE) + 12, Y(100));
+      ctx.textAlign = 'right'; ctx.fillText('Chamber', X(-TUBE) - 14, Y(SHOULDER) - 12);
+      ctx.fillStyle = '#e8eaed'; ctx.textAlign = 'center'; ctx.fillText('Wafer', X(0), Y(25) + (small ? 17 : 24));
+    };
+    const refresh = () => {
+      [[drive, '#powerVal'], [spread, '#spreadVal']].forEach(([i, o]) => { $(o).value = i.value + '%'; i.style.setProperty('--fill', (i.value - i.min) / (i.max - i.min) * 100 + '%'); });
+      draw();
+    };
+    const tick = () => { if (paused || !visible) { running = false; return; } phase += .035; draw(); requestAnimationFrame(tick); };
+    const run = () => { if (!running && !paused && visible) { running = true; requestAnimationFrame(tick); } };
+    const syncMotion = () => { motion.textContent = paused ? 'Animate' : 'Pause'; };
+    drive.addEventListener('input', refresh); spread.addEventListener('input', refresh);
+    $$('[data-mode]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; $$('[data-mode]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); }));
+    motion.addEventListener('click', () => { paused = !paused; syncMotion(); run(); });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(canvas);
+    addEventListener('resize', draw);
+    if (document.fonts) document.fonts.ready.then(draw);
+    syncMotion(); refresh();
+  }
 })();

@@ -1,13 +1,451 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Computational physics and nuclear engineering research by Zachariah Ngan."><title>Zachariah Ngan | Computational Research</title><link rel="stylesheet" href="atlas.css?v=3"></head><body class="atlas-home"><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap masthead"><a class="wordmark" href="index.html"><img src="approved-multilingual-seal.png" alt="Personal seal"><span>Zachariah Ngan<small>Computational physics &amp; nuclear engineering</small></span></a><a class="mast-cv" href="Zachariah_Ngan_Academic_CV.pdf" download>Academic CV <span>↗</span></a></div><div class="navigation"><nav class="wrap nav-row" aria-label="Main navigation"><a href="index.html#about">About</a><a href="research/index.html" >Research</a><a href="index.html#publications">Publications</a><a href="index.html#press">Press &amp; news</a><a href="index.html#showcase">Visualizations</a><a href="index.html#contact">Contact</a></nav></div></header><main id="main">
-<section class="opening"><div class="opening-film"><video id="hero-film" muted loop playsinline preload="metadata" poster="research-animation-poster.jpg" aria-label="My Manim animation of plasma transport"><source src="research-animation.mp4" type="video/mp4"></video></div><div class="wrap opening-copy"><h1>Making the physics<br>of <em>extreme environments</em><br>understandable.</h1><p>I do a lot of simulation work, and I love making visualizations that help make complicated physics a little easier to understand.</p><a class="outline-link" href="research/index.html">Explore my research <b>↗</b></a></div><div class="wrap film-bar"><span>My Manim visualization · plasma transport</span><button id="film-toggle" type="button" aria-label="Pause animation">Pause animation</button></div></section>
-<section id="about" class="chapter intro-chapter"><div class="wrap profile"><figure><img src="zachariah-headshot.png" alt="Zachariah Ngan’s professional headshot"></figure><div><h2>Zachariah Ngan <img class="personal-seal" src="approved-multilingual-seal.png" alt="顏啟狄, multilingual personal seal"></h2><p class="intro-lead">My research connects computational plasma physics, nuclear materials, and machine learning.</p><p>From microscopy at City University of Hong Kong to fusion materials at UC Berkeley and reactor-scale plasma modeling at the Illinois Plasma Institute, I explore how physical understanding can be turned into useful, testable predictions.</p><div class="inline-actions"><a href="Zachariah_Ngan_Academic_CV.pdf" download>Academic CV ↗</a><a href="https://www.linkedin.com/in/zachariah-nuclear/">LinkedIn ↗</a><a href="https://scholar.google.com/citations?user=MtrVfGwAAAAJ">Google Scholar ↗</a><a href="#contact">Research inquiries →</a></div></div></div></section>
-<section class="chapter press-chapter" id="press"><div class="wrap"><div class="chapter-heading"><h2>Press &amp; research news</h2><a href="https://ipi.illinois.edu/category/news/">IPI news archive ↗</a></div><article class="headline-story"><a href="research/digital-twin.html" class="headline-art"><img src="figures/reactor-cross-section.png" alt="Reactor cross-section from our published study"></a><div class="headline-copy"><p class="topic">Illinois Plasma Institute · 31 August 2026</p><h3>How can a plasma reactor become a digital twin?</h3><p>Our hybrid model brings chemistry and spatial transport together for semiconductor etching, with a learned surrogate enabling faster evaluation.</p><a class="text-link" href="research/digital-twin.html">Read my research story →</a><a class="text-link" href="https://ipi.illinois.edu/2026/08/31/new-article-from-ipi/">Official IPI announcement ↗</a></div></article><div class="news-grid"><article><a class="news-art" href="research/additive-manufacturing.html"><img src="figures/am-graphical-abstract.png" alt="Graphical abstract from our additive manufacturing review"></a><p class="topic">IPI announcement · 2 September 2026</p><h3>Printable isn’t licensable</h3><p>The materials science between a successful print and nuclear service.</p><a href="https://ipi.illinois.edu/2026/09/02/printable-isnt-licensable-mapping-the-real-path-to-3d-printed-nuclear-reactor-parts/">Read announcement ↗</a></article><article><div class="news-art paper-art"><span>Microstructure → irradiation → qualification</span></div><p class="topic">SSRN preprint · 1 September 2026</p><h3>What does reactor qualification require?</h3><p>Our companion review examines irradiation evidence and refractory high-entropy alloys.</p><a href="research/irradiation-qualification.html">Read research story →</a><a href="https://ssrn.com/abstract=7383499">Read preprint ↗</a></article></div></div></section>
-<section id="research" class="chapter research-chapter"><div class="wrap"><div class="chapter-heading"><h2>Research stories</h2><a href="research/index.html">View all research ↗</a></div><p class="chapter-lead">Eight projects, from individual defects in irradiated alloys to complete plasma reactors, connect my work across experiments, simulation and scientific machine learning.</p><div class="project-tiles"><a class="story-tile" href="research/digital-twin.html"><figure class="tile art"><img src="figures/reactor-cross-section.png" alt="Reactor schematic from Abdelghany, Ngan &amp; Qerimi (2026), Fig. 1 · CC BY 4.0"><figcaption>Reactor schematic from Abdelghany, Ngan &amp; Qerimi (2026), Fig. 1 · CC BY 4.0</figcaption></figure><div class="tile-copy"><p class="topic">Plasma physics</p><h3>Plasma digital twins</h3><p>How do we predict what happens inside a plasma reactor without measuring every quantity first?</p><span class="tile-link">Read the story <b>↗</b></span></div></a><a class="story-tile" href="research/surrogate-modeling.html"><figure class="tile art"><img src="figures/fluorine-density.png" alt="Surrogate validation, Fig. 21, Abdelghany, Ngan &amp; Qerimi (2026) · CC BY 4.0"><figcaption>Surrogate validation, Fig. 21, Abdelghany, Ngan &amp; Qerimi (2026) · CC BY 4.0</figcaption></figure><div class="tile-copy"><p class="topic">Scientific machine learning</p><h3>Faster scientific simulations</h3><p>A useful digital twin needs to be accurate enough to trust and fast enough to explore.</p><span class="tile-link">Read the story <b>↗</b></span></div></a><a class="story-tile" href="research/electron-kinetics.html"><div class="tile art schematic" aria-label="Conceptual workflow"><ol><li>Fluid starting state</li><li>Collision cross sections</li><li>Particle simulation</li><li>Electron energy distribution</li></ol><span class="figure-label">Conceptual workflow</span></div><div class="tile-copy"><p class="topic">Kinetic plasma physics</p><h3>Following the electrons</h3><p>What is hidden when a complex electron population is summarized by a single temperature?</p><span class="tile-link">Read the story <b>↗</b></span></div></a><a class="story-tile" href="research/fusion-magnets.html"><figure class="tile art"><img src="figures/rebco-afm.png" alt="AFM characterization, Fig. 13, Reis et al. (2025) · CC BY 4.0; research support acknowledged"><figcaption>AFM characterization, Fig. 13, Reis et al. (2025) · CC BY 4.0; research support acknowledged</figcaption></figure><div class="tile-copy"><p class="topic">Nuclear materials</p><h3>Materials for fusion magnets</h3><p>The materials that make high-field fusion magnets possible also need to survive their radiation environment.</p><span class="tile-link">Read the story <b>↗</b></span></div></a><a class="story-tile" href="research/helium-interfaces.html"><figure class="tile art"><img src="figures/cityu-tem-700c.png" alt="TEM micrograph, helium-irradiated FeCoNiCrNb₀.₅ at 700 °C · my final-year presentation"><figcaption>TEM micrograph, helium-irradiated FeCoNiCrNb₀.₅ at 700 °C · my final-year presentation</figcaption></figure><div class="tile-copy"><p class="topic">Radiation damage</p><h3>Helium bubbles at alloy interfaces</h3><p>An interface may trap radiation-induced defects—but what happens when helium accumulates there?</p><span class="tile-link">Read the story <b>↗</b></span></div></a><a class="story-tile" href="research/additive-manufacturing.html"><figure class="tile art"><img src="figures/am-graphical-abstract.png" alt="Graphical abstract, Mahrous et al. (2026) · author-posted SSRN preprint"><figcaption>Graphical abstract, Mahrous et al. (2026) · author-posted SSRN preprint</figcaption></figure><div class="tile-copy"><p class="topic">Nuclear materials</p><h3>Beyond printability</h3><p>A component that can be printed is not necessarily a component that can be used in a reactor.</p><span class="tile-link">Read the story <b>↗</b></span></div></a><a class="story-tile" href="research/irradiation-qualification.html"><div class="tile art schematic" aria-label="Conceptual workflow"><ol><li>Manufacturing route</li><li>Microstructure</li><li>Irradiation response</li><li>Qualification evidence</li></ol><span class="figure-label">Conceptual workflow</span></div><div class="tile-copy"><p class="topic">Nuclear materials</p><h3>Evidence for reactor qualification</h3><p>How much irradiation evidence is needed before a printed alloy can be trusted in a nuclear environment?</p><span class="tile-link">Read the story <b>↗</b></span></div></a><a class="story-tile" href="research/clinical-ai.html"><div class="tile art schematic" aria-label="Conceptual workflow"><ol><li>Clinical studies</li><li>Evidence assessment</li><li>Meta-analysis</li><li>Patient outcomes</li></ol><span class="figure-label">Conceptual workflow</span></div><div class="tile-copy"><p class="topic">Interdisciplinary research</p><h3>Does AI improve clinical outcomes?</h3><p>A clinical algorithm can perform well on a benchmark. Does it improve patient outcomes in practice?</p><span class="tile-link">Read the story <b>↗</b></span></div></a></div><div class="center-link"><a class="outline-link" href="research/index.html">Open research directory <b>↗</b></a></div></div></section><section class="chapter publication-section" id="publications"><div class="wrap"><div class="chapter-heading"><div><h2>Publications &amp; preprints</h2></div><a href="https://scholar.google.com/citations?user=MtrVfGwAAAAJ" target="_blank" rel="noopener">View Google Scholar</a></div><div class="pub-list">
-<article class="pub"><span class="year">2026</span><div><span class="pubstatus">Published journal article</span><h3>Hybrid global–2D model for SF₆/Ar plasma etchers</h3><p>Abdelghany, Ngan &amp; Qerimi · Journal of Physics D: Applied Physics</p></div><a href="https://doi.org/10.1088/1361-6463/ae9f67">Read article</a><a class="publication-press" href="https://ipi.illinois.edu/2026/08/31/new-article-from-ipi/">IPI announcement ↗</a></article>
-<article class="pub"><span class="year">2026</span><div><span class="pubstatus">Preprint</span><h3>Additive Manufacturing of Nuclear Structural Materials: Process Physics, Printability, and Microstructural Evolution</h3><p>Mahrous et al. · SSRN</p></div><a href="https://doi.org/10.2139/ssrn.7095098">Read preprint</a><a class="publication-press" href="https://ipi.illinois.edu/2026/09/02/printable-isnt-licensable-mapping-the-real-path-to-3d-printed-nuclear-reactor-parts/">IPI announcement ↗</a></article>
-<article class="pub"><span class="year">2026</span><div><span class="pubstatus">Preprint</span><h3>Irradiation Behavior and Qualification of Additively Manufactured Nuclear Structural Materials and Refractory High-Entropy Alloys</h3><p>Abdelghany, Mahrous, Hawary, Ngan, Jasiuk &amp; Qerimi · SSRN · 30 August 2026</p></div><a href="https://doi.org/10.2139/ssrn.7383499">Read preprint</a></article>
-<article class="pub"><span class="year">2026</span><div><span class="pubstatus">Manuscript in revision</span><h3>Is Artificial Intelligence Saving Lives? A Meta-Analysis of Real-World Clinical Impact</h3><p>Chouffani El Fassi, Ngan, Alzouby et al. · Manuscript status to be confirmed</p></div></article>
-</div></div></section><section class="chapter wrap" id="showcase"><div class="chapter-heading"><div><h2>Explore the physics</h2></div><p>Hands-on visualizations of the systems and physical concepts that underpin my research.</p></div><div class="demo-showcase"><div class="demo-copy"><h3>Explore a plasma reactor</h3><p>Investigate a conceptual T-shaped inductively coupled plasma reactor. Select an illustrative field and adjust the relative drive or field spread to see how the synthetic field changes.</p><p class="demo-caveat">This is a conceptual visualization, not a numerical solver or measured simulation result.</p></div><aside class="demo" aria-label="Interactive illustrative plasma field model">
-<div class="demo-top"><strong>Explore a plasma cross-section</strong><span>AXISYMMETRIC · r–z</span></div><div class="plot"><canvas id="plasma" width="640" height="435" role="img" aria-label="Illustrative normalized plasma field in a T-shaped reactor with a wafer and RF coils"></canvas><div class="plot-legend"><span>LOW</span><span class="gradient"></span><span>HIGH</span></div></div>
-<div class="controls"><div class="mode-buttons" aria-label="Field selection"><button data-mode="density" aria-pressed="true">Electron density</button><button data-mode="temperature" aria-pressed="false">Electron energy</button><button id="motion" aria-pressed="false">Pause animation</button></div><div class="control"><label for="power">Relative drive</label><input id="power" type="range" min="20" max="100" value="65"><output id="powerVal">65%</output></div><div class="control"><label for="spread">Field spread</label><input id="spread" type="range" min="30" max="100" value="63"><output id="spreadVal">63%</output></div><p class="demo-note">Controls vary an illustrative, normalized field.</p></div>
-</aside></div></section><section class="chapter affiliations" id="background"><div class="wrap"><div class="chapter-heading"><h2>Research &amp; education</h2></div><div class="affiliation-grid"><a href="https://ipi.illinois.edu/"><figure><img src="logo-ipi.png" alt="Illinois Plasma Institute"></figure><h3>Illinois Plasma Institute</h3><p>Research assistant · Plasma modeling · 2025–present</p></a><a href="https://www.berkeley.edu/"><figure><img src="logo-berkeley-seal.svg" alt="UC Berkeley round seal"></figure><h3>UC Berkeley</h3><p>MEng Nuclear Engineering · 2023</p></a><a href="https://www.cityu.edu.hk/"><figure><img src="logo-cityu.svg" alt="City University of Hong Kong"></figure><h3>City University of Hong Kong</h3><p>BEng Nuclear &amp; Risk Engineering · 2022</p></a></div></div></section><section class="chapter contact-chapter" id="contact"><div class="wrap"><h2>Let’s collaborate.</h2><p>I’m interested in new research opportunities in computational plasma physics, fusion energy, materials and physics-informed machine learning.</p><a class="outline-link" href="mailto:kaingan8@berkeley.edu">Get in touch <b>↗</b></a></div></section></main><footer class="site-footer"><div class="wrap footer-columns"><div><a class="footer-name" href="index.html">Zachariah Ngan</a><p>Computational physics · Nuclear engineering</p></div><nav aria-label="Footer navigation"><a href="research/index.html">Research</a><a href="index.html#publications">Publications</a><a href="index.html#press">Press &amp; news</a></nav><div><a href="mailto:kaingan8@berkeley.edu">kaingan8@berkeley.edu</a><a href="https://www.linkedin.com/in/zachariah-nuclear/">LinkedIn ↗</a><a href="https://github.com/ngankait-art">GitHub ↗</a></div></div><div class="wrap copyright">© 2026 Zachariah Ngan</div></footer><script src="atlas.js" defer></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zachariah Ngan | Computational physics and nuclear engineering</title>
+<meta name="description" content="Research portfolio of Zachariah Ngan: plasma modeling, materials under irradiation and scientific machine learning.">
+<meta name="author" content="Zachariah Ngan">
+<meta name="theme-color" content="#0a0f16">
+<link rel="canonical" href="https://ngankait-art.github.io/zachariah-portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zachariah Ngan | Computational physics and nuclear engineering">
+<meta property="og:description" content="Research portfolio of Zachariah Ngan: plasma modeling, materials under irradiation and scientific machine learning.">
+<meta property="og:url" content="https://ngankait-art.github.io/zachariah-portfolio/">
+<meta property="og:image" content="https://ngankait-art.github.io/zachariah-portfolio/film-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="atlas.css?v=4">
+<script>document.documentElement.classList.add('js')</script>
+<script src="atlas.js?v=4" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Person",
+ "name": "Zachariah Ngan",
+ "url": "https://ngankait-art.github.io/zachariah-portfolio/",
+ "image": "https://ngankait-art.github.io/zachariah-portfolio/zachariah-headshot.png",
+ "email": "mailto:kaingan8@berkeley.edu",
+ "affiliation": {
+  "@type": "Organization",
+  "name": "Illinois Plasma Institute"
+ },
+ "alumniOf": [
+  {
+   "@type": "CollegeOrUniversity",
+   "name": "University of California, Berkeley"
+  },
+  {
+   "@type": "CollegeOrUniversity",
+   "name": "City University of Hong Kong"
+  }
+ ],
+ "sameAs": [
+  "https://scholar.google.com/citations?user=MtrVfGwAAAAJ",
+  "https://orcid.org/0000-0002-2434-2043",
+  "https://www.linkedin.com/in/zachariah-nuclear/",
+  "https://github.com/ngankait-art"
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap masthead">
+    <a class="wordmark" href="index.html">Zachariah Ngan</a>
+    <span class="descriptor">Computational physics and nuclear engineering</span>
+    <ul class="links">
+      <li><a href="Zachariah_Ngan_Academic_CV.pdf" download>Academic CV</a></li>
+      <li><a href="https://scholar.google.com/citations?user=MtrVfGwAAAAJ">Google Scholar</a></li>
+      <li><a href="https://www.linkedin.com/in/zachariah-nuclear/">LinkedIn</a></li>
+    </ul>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  </div>
+  <nav class="site-nav" id="site-nav" aria-label="Main">
+    <div class="wrap nav-row">
+      <details class="fields">
+        <summary>Research</summary>
+        <div class="panel"><div class="wrap panel-grid">
+        <div><a class="directory-link" href="research/index.html">All eight research stories</a></div>
+        <div>
+          <p>Plasma physics and computation</p>
+          <ul>
+            <li><a href="research/digital-twin.html">Plasma digital twins</a></li>
+            <li><a href="research/surrogate-modeling.html">Faster scientific simulations</a></li>
+            <li><a href="research/electron-kinetics.html">Following the electrons</a></li>
+          </ul>
+        </div>
+        <div>
+          <p>Materials under irradiation</p>
+          <ul>
+            <li><a href="research/helium-interfaces.html">Helium bubbles at alloy interfaces</a></li>
+            <li><a href="research/fusion-magnets.html">Materials for fusion magnets</a></li>
+            <li><a href="research/additive-manufacturing.html">Beyond printability</a></li>
+            <li><a href="research/irradiation-qualification.html">Evidence for reactor qualification</a></li>
+          </ul>
+        </div>
+        <div>
+          <p>Evidence beyond physics</p>
+          <ul>
+            <li><a href="research/clinical-ai.html">Does AI improve clinical outcomes?</a></li>
+          </ul>
+        </div>
+        </div></div>
+      </details>
+      <a href="index.html#publications">Publications</a>
+      <a href="index.html#press">Press and news</a>
+      <a href="index.html#showcase">Visualizations</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="nav-name" href="index.html">Zachariah Ngan</a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+
+<section class="opening" aria-label="Introduction and featured animation">
+  <div class="stage">
+    <div class="wrap opening-copy">
+      <h1>Making the physics of <em>extreme environments</em> understandable.</h1>
+      <div>
+        <p>I do a lot of simulation work, and I love making visualizations that help make complicated physics a little easier to understand.</p>
+        <ul class="links"><li><a href="research/index.html">Explore the research</a></li><li><a id="film-whole" href="#film">Watch the animation</a></li></ul>
+      </div>
+    </div>
+    <div class="film" id="film">
+      <video id="hero-film" muted loop playsinline controls preload="metadata" width="1280" height="720" poster="film-poster.jpg" aria-label="Animation I made in Manim: how a current in a magnetic field spins a gas and separates its isotopes. Silent. A written step-by-step version follows.">
+        <source src="research-animation.mp4" type="video/mp4">
+        <a href="research-animation.mp4">Download the animation</a>
+      </video>
+    </div>
+    <div class="film-bar" role="group" aria-label="Animation controls" hidden>
+      <button id="film-toggle" type="button">Pause</button>
+      <input id="film-seek" type="range" min="0" max="190" step="0.5" value="0" aria-label="Position in the animation">
+      <span class="film-time" id="film-time">0:00 / 3:10</span>
+      <button id="film-full" type="button">Full screen</button>
+      <span class="film-step" id="film-step"></span>
+    </div>
+  </div>
+</section>
+<section class="film-notes dark" aria-label="About the animation">
+  <div class="wrap">
+    <details>
+      <summary>What the animation shows, step by step</summary>
+      <ol>
+        <li><button type="button" data-t="0" aria-label="Play from 0:00">0:00</button><span>A current crosses a magnetic field, from an inner rod to an outer shell.</span></li>
+        <li><button type="button" data-t="14" aria-label="Play from 0:14">0:14</button><span>The field pushes that current sideways, so the force points around the axis.</span></li>
+        <li><button type="button" data-t="20" aria-label="Play from 0:20">0:20</button><span>The same current crosses every shell, so it thins out with radius.</span></li>
+        <li><button type="button" data-t="31" aria-label="Play from 0:31">0:31</button><span>Adding up the torque, shell by shell: 0.600 N·m for each meter of length.</span></li>
+        <li><button type="button" data-t="52" aria-label="Play from 0:52">0:52</button><span>Only the charged particles feel this force. How fast does the neutral gas spin?</span></li>
+        <li><button type="button" data-t="64" aria-label="Play from 1:04">1:04</button><span>Only a fraction of the torque, η, reaches the neutral gas. The inputs do not fix its value.</span></li>
+        <li><button type="button" data-t="72" aria-label="Play from 1:12">1:12</button><span>The walls drag back until the torque in equals the torque out.</span></li>
+        <li><button type="button" data-t="83" aria-label="Play from 1:23">1:23</button><span>Ten times the fraction, ten times the speed: 65.5 m/s becomes 655 m/s.</span></li>
+        <li><button type="button" data-t="98" aria-label="Play from 1:38">1:38</button><span>In a spinning gas, heavier molecules pile up toward the outer wall.</span></li>
+        <li><button type="button" data-t="114" aria-label="Play from 1:54">1:54</button><span>Deuterium gathers more strongly than hydrogen: a separation factor of 1.227.</span></li>
+        <li><button type="button" data-t="131" aria-label="Play from 2:11">2:11</button><span>At one tenth of the fraction, the separation almost vanishes.</span></li>
+        <li><button type="button" data-t="140" aria-label="Play from 2:20">2:20</button><span>At fixed temperature, separation grows as the square of the drive.</span></li>
+        <li><button type="button" data-t="153" aria-label="Play from 2:33">2:33</button><span>But shear heats the gas, and hotter gas separates less.</span></li>
+        <li><button type="button" data-t="177" aria-label="Play from 2:57">2:57</button><span>The two effects balance, so the gain levels off. The ceiling holds only under stated assumptions.</span></li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+<section class="chapter profile-chapter dark" id="about">
+  <div class="wrap profile">
+    <picture><source srcset="zachariah-headshot.webp" type="image/webp"><img src="zachariah-headshot.png" width="800" height="800" alt="Portrait of Zachariah Ngan" loading="lazy" class="portrait"></picture>
+    <div>
+      <h2>Zachariah Ngan</h2>
+      <p class="statement">My research connects computational plasma physics, nuclear materials and machine learning.</p>
+      <p class="lead">From microscopy at City University of Hong Kong to fusion materials at UC Berkeley and reactor-scale plasma modeling at the Illinois Plasma Institute, I explore how physical understanding can be turned into useful, testable predictions.</p>
+      <ul class="links"><li><a href="Zachariah_Ngan_Academic_CV.pdf" download>Academic CV (PDF)</a></li><li><a href="https://scholar.google.com/citations?user=MtrVfGwAAAAJ">Google Scholar</a></li><li><a href="https://www.linkedin.com/in/zachariah-nuclear/">LinkedIn</a></li><li><a href="https://orcid.org/0000-0002-2434-2043">ORCID</a></li><li><a href="#contact">Contact</a></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="chapter surface" id="research">
+  <div class="wrap">
+    <div class="chapter-open">
+      <h2>From a whole reactor down to a single bubble</h2>
+      <div>
+        <p class="lead">Eight projects run from the fields inside a plasma chamber to helium bubbles a few nanometers wide. They share one question: how far can a model, or a micrograph, be trusted?</p>
+        <ul class="links"><li><a href="research/index.html">Research directory</a></li></ul>
+      </div>
+    </div>
+
+    <article class="feature wide-left">
+      <figure class="">
+    <div class="plate light-plate"><a href="research/digital-twin.html"><img src="figures/reactor-cross-section.png" width="788" height="554" alt="Dimensioned cross-section of the plasma reactor, with a narrow quartz tube and six coils above a wide wafer chamber." loading="lazy"></a></div>
+    <figcaption>The modeled reactor, in cross-section.
+    <span class="credit"><a href="https://doi.org/10.1088/1361-6463/ae9f67">Abdelghany, Ngan and Qerimi, J. Phys. D 59, 375103 (2026)</a>, Fig. 1, CC BY 4.0.</span></figcaption>
+  </figure>
+      <div class="story-copy">
+        <h3><a href="research/digital-twin.html">Plasma digital twins</a></h3>
+        <p class="question">Silicon chips are etched in plasmas that are hard to see into.</p>
+        <p>Our model solves the reaction chemistry and the two-dimensional transport together, so that neither has to assume the other’s answer. Its predictions were compared with measured fluorine at the wafer.</p>
+        <ul class="links"><li><a href="research/digital-twin.html">How the reactor model works</a></li><li><a href="https://doi.org/10.1088/1361-6463/ae9f67">Journal article</a></li></ul>
+      </div>
+    </article>
+
+    <div class="pair with-figures">
+      <article>
+        <figure>
+          <div class="timing">
+      <div class="row"><p><span>Chemistry and transport solve</span><strong>7.76 s</strong></p><div class="track"><i style="width:100%"></i></div></div>
+      <div class="row fast"><p><span>Neural network ensemble</span><strong>14.6 ms</strong></p><div class="track"><i style="width:.188%"></i></div></div>
+    </div>
+          <figcaption>Time per operating point, to scale.</figcaption>
+        </figure>
+        <div class="story-text">
+        <h3><a href="research/surrogate-modeling.html">Faster scientific simulations</a></h3>
+        <p>Seconds per answer become hours when a recipe has thousands of combinations. A network trained on the solver was 531 times faster in the published benchmark. What did that speed cost?</p>
+        <ul class="links"><li><a href="research/surrogate-modeling.html">How the shortcut was tested</a></li></ul>
+        </div>
+      </article>
+      <article>
+        <figure>
+          <svg class="fig" viewBox="0 0 520 352" role="img" aria-label="Two electron energy distributions with the same mean energy, 4.5 electronvolts, on a logarithmic axis. They nearly coincide at low energy. Above the argon ionization threshold at 15.8 electronvolts the Druyvesteyn curve has fallen far below the Maxwellian."><path class="gr" d="M58 300.0H500"/><text class="q" x="49" y="305.0" text-anchor="end">10<tspan dy="-5" font-size="11">−6</tspan></text><path class="gr" d="M58 206.0H500"/><text class="q" x="49" y="211.0" text-anchor="end">10<tspan dy="-5" font-size="11">−4</tspan></text><path class="gr" d="M58 112.0H500"/><text class="q" x="49" y="117.0" text-anchor="end">10<tspan dy="-5" font-size="11">−2</tspan></text><path class="gr" d="M58 18.0H500"/><text class="q" x="49" y="23.0" text-anchor="end">1</text><text class="q" x="58.0" y="321" text-anchor="middle">0</text><text class="q" x="146.4" y="321" text-anchor="middle">5</text><text class="q" x="234.8" y="321" text-anchor="middle">10</text><text class="q" x="323.2" y="321" text-anchor="middle">15</text><text class="q" x="411.6" y="321" text-anchor="middle">20</text><text class="q" x="500.0" y="321" text-anchor="middle">25</text><path class="ax" d="M58 300H500"/><path class="ref" d="M336.6 18V300"/><text class="q" x="345.6" y="32">Argon ionizes</text><text class="q" x="345.6" y="50">above 15.8 eV</text><path class="la" d="M58.0 49.2 L62.4 50.9 L66.8 52.6 L71.3 54.3 L75.7 56.0 L80.1 57.7 L84.5 59.4 L88.9 61.1 L93.4 62.8 L97.8 64.5 L102.2 66.2 L106.6 67.9 L111.0 69.6 L115.5 71.3 L119.9 73.0 L124.3 74.7 L128.7 76.4 L133.1 78.1 L137.6 79.8 L142.0 81.5 L146.4 83.2 L150.8 84.9 L155.2 86.6 L159.7 88.3 L164.1 90.0 L168.5 91.7 L172.9 93.4 L177.3 95.1 L181.8 96.8 L186.2 98.5 L190.6 100.2 L195.0 101.9 L199.4 103.6 L203.9 105.3 L208.3 107.0 L212.7 108.7 L217.1 110.4 L221.5 112.1 L226.0 113.8 L230.4 115.5 L234.8 117.2 L239.2 118.9 L243.6 120.6 L248.1 122.3 L252.5 124.0 L256.9 125.7 L261.3 127.4 L265.7 129.1 L270.2 130.8 L274.6 132.5 L279.0 134.2 L283.4 135.9 L287.8 137.6 L292.3 139.3 L296.7 141.0 L301.1 142.7 L305.5 144.4 L309.9 146.1 L314.4 147.8 L318.8 149.5 L323.2 151.2 L327.6 152.9 L332.0 154.6 L336.5 156.3 L340.9 158.0 L345.3 159.7 L349.7 161.4 L354.1 163.1 L358.6 164.8 L363.0 166.5 L367.4 168.2 L371.8 169.9 L376.2 171.6 L380.7 173.3 L385.1 175.0 L389.5 176.7 L393.9 178.4 L398.3 180.1 L402.8 181.8 L407.2 183.5 L411.6 185.3 L416.0 187.0 L420.4 188.7 L424.9 190.4 L429.3 192.1 L433.7 193.8 L438.1 195.5 L442.5 197.2 L447.0 198.9 L451.4 200.6 L455.8 202.3 L460.2 204.0 L464.6 205.7 L469.1 207.4 L473.5 209.1 L477.9 210.8 L482.3 212.5 L486.7 214.2 L491.2 215.9 L495.6 217.6 L500.0 219.3"/><path class="lb" d="M58.0 63.3 L62.4 63.3 L66.8 63.4 L71.3 63.6 L75.7 63.8 L80.1 64.1 L84.5 64.5 L88.9 65.0 L93.4 65.5 L97.8 66.1 L102.2 66.7 L106.6 67.5 L111.0 68.2 L115.5 69.1 L119.9 70.0 L124.3 71.0 L128.7 72.1 L133.1 73.2 L137.6 74.5 L142.0 75.7 L146.4 77.1 L150.8 78.5 L155.2 80.0 L159.7 81.5 L164.1 83.1 L168.5 84.8 L172.9 86.6 L177.3 88.4 L181.8 90.3 L186.2 92.3 L190.6 94.3 L195.0 96.4 L199.4 98.6 L203.9 100.8 L208.3 103.1 L212.7 105.5 L217.1 108.0 L221.5 110.5 L226.0 113.1 L230.4 115.7 L234.8 118.4 L239.2 121.2 L243.6 124.1 L248.1 127.0 L252.5 130.0 L256.9 133.1 L261.3 136.2 L265.7 139.4 L270.2 142.7 L274.6 146.0 L279.0 149.5 L283.4 152.9 L287.8 156.5 L292.3 160.1 L296.7 163.8 L301.1 167.5 L305.5 171.4 L309.9 175.3 L314.4 179.2 L318.8 183.3 L323.2 187.4 L327.6 191.5 L332.0 195.8 L336.5 200.1 L340.9 204.5 L345.3 208.9 L349.7 213.4 L354.1 218.0 L358.6 222.7 L363.0 227.4 L367.4 232.2 L371.8 237.0 L376.2 242.0 L380.7 247.0 L385.1 252.0 L389.5 257.2 L393.9 262.4 L398.3 267.6 L402.8 273.0 L407.2 278.4 L411.6 283.9 L416.0 289.4 L420.4 295.0"/><text x="415.1" y="174.6">Maxwellian</text><text x="294.9" y="234.1" text-anchor="end">Druyvesteyn</text><text class="q" x="279.0" y="344" text-anchor="middle">Electron energy (eV)</text></svg>
+          <figcaption>Two analytic distributions with the same mean energy.</figcaption>
+        </figure>
+        <div class="story-text">
+        <h3><a href="research/electron-kinetics.html">Following the electrons</a></h3>
+        <p>Both models describe electrons with an effective temperature. Two populations can share that number and still behave very differently, so I am building a particle-based view. This work is in progress.</p>
+        <ul class="links"><li><a href="research/electron-kinetics.html">What a temperature hides</a></li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="chapter surface dark" aria-labelledby="materials-title">
+  <div class="wrap">
+    <div class="chapter-open">
+      <h2 id="materials-title">What radiation leaves behind</h2>
+      <p class="lead">Fusion and fission both ask metals to keep working while radiation rearranges them. Four projects follow that problem from a micrograph to the evidence a regulator would need.</p>
+    </div>
+    <article class="feature wide-right">
+      <div class="story-copy">
+        <h3><a href="research/helium-interfaces.html">Helium bubbles at alloy interfaces</a></h3>
+        <p class="question">At 700 °C, every bubble I could identify sat on a boundary between phases.</p>
+        <p>My final-year project at City University of Hong Kong tracked helium through a layered alloy at four temperatures. It also showed how a careful mechanical test can miss the damage completely.</p>
+        <ul class="links"><li><a href="research/helium-interfaces.html">Where the helium went</a></li></ul>
+      </div>
+      <figure class="">
+    <a href="research/helium-interfaces.html"><img src="figures/cityu-edx-phase-map.webp" width="1336" height="890" alt="Transmission electron micrograph of light and dark lamellae in the eutectic alloy, with fine bubbles along many boundaries. Scale bar 0.5 micrometers." loading="lazy"></a>
+    <figcaption>FeCoNiCrNb<sub>0.5</sub> in transmission electron microscopy. Scale bar 0.5 µm.
+    <span class="credit">Ngan, K. T., City University of Hong Kong Final Year Project report (2022).</span></figcaption>
+  </figure>
+    </article>
+    <article class="feature wide-left">
+      <figure class="">
+    <div class="plate "><a href="research/fusion-magnets.html"><img src="figures/reis-fig09-swelling.png" width="1000" height="800" alt="Measured swelling against helium dose for tape layers and a solder. REBCO rises about twice as fast as copper and silver, and Hastelloy barely changes." loading="lazy"></a></div>
+    <figcaption>Measured swelling against helium dose in the layers of a superconducting tape.
+    <span class="credit"><a href="https://doi.org/10.1063/5.0263824">Reis et al., J. Appl. Phys. 137, 235101 (2025)</a>, Fig. 9, CC BY 4.0.</span></figcaption>
+  </figure>
+      <div class="story-copy">
+        <h3><a href="research/fusion-magnets.html">Materials for fusion magnets</a></h3>
+        <p class="question">The superconductor swells faster than the layers it is bonded to.</p>
+        <p>At Berkeley I supported research on helium in REBCO magnet materials, with ion-range calculations and sample preparation. The published study is by Chris Reis and co-authors, who acknowledge that support.</p>
+        <ul class="links"><li><a href="research/fusion-magnets.html">Why the neighboring layers matter</a></li></ul>
+      </div>
+    </article>
+    <div class="pair">
+      <article class="story-copy">
+        <h3><a href="research/additive-manufacturing.html">Beyond printability</a></h3>
+        <p>A part can come out of a printer in exactly the right shape and still be far from ready for a reactor. Our review maps five manufacturing process families against ten classes of nuclear material.</p>
+        <ul class="links"><li><a href="research/additive-manufacturing.html">Between a print and a license</a></li></ul>
+      </article>
+      <article class="story-copy">
+        <h3><a href="research/irradiation-qualification.html">Evidence for reactor qualification</a></h3>
+        <p>The companion review picks up at that missing step. Which irradiation results already exist for printed alloys, how strong are they, and what would have to be measured next?</p>
+        <ul class="links"><li><a href="research/irradiation-qualification.html">Where the evidence is strongest</a></li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="chapter surface mist" aria-labelledby="clinical-title">
+  <div class="wrap chapter-open" style="margin-bottom:0">
+    <h2 id="clinical-title"><a href="research/clinical-ai.html">Does AI improve clinical outcomes?</a></h2>
+    <div class="story-copy">
+      <p class="lead" style="margin-top:0">The same habit of checking, in a different field. With collaborators, I work on a synthesis of evidence that asks what happens to patients, and not only how accurate the algorithm was.</p>
+      <ul class="links"><li><a href="research/clinical-ai.html">Beyond benchmark accuracy</a></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="chapter press-chapter dark" id="press">
+  <div class="wrap">
+    <div class="chapter-open">
+      <h2>Press and research news</h2>
+      <p><a href="https://ipi.illinois.edu/category/news/">All news from the Illinois Plasma Institute</a></p>
+    </div>
+    <article class="lead-news">
+      <div>
+        <p class="meta">Illinois Plasma Institute, 31 August 2026</p>
+        <h3><a href="https://ipi.illinois.edu/2026/08/31/new-article-from-ipi/">How can a plasma reactor become a digital twin?</a></h3>
+      </div>
+      <div class="body">
+        <p class="lead">The institute announced our journal article on a hybrid model for semiconductor etching, which joins chemistry with spatial transport and adds a learned surrogate for faster evaluation.</p>
+        <ul class="links"><li><a href="https://ipi.illinois.edu/2026/08/31/new-article-from-ipi/">Read the IPI announcement</a></li><li><a href="research/digital-twin.html">The research behind it</a></li></ul>
+      </div>
+    </article>
+    <article class="news-item">
+      <div>
+        <p class="meta">Illinois Plasma Institute, 2 September 2026</p>
+        <h3><a href="https://ipi.illinois.edu/2026/09/02/printable-isnt-licensable-mapping-the-real-path-to-3d-printed-nuclear-reactor-parts/">Printable isn’t licensable</a></h3>
+      </div>
+      <div class="body">
+        <p>On our review of additive manufacturing, and the materials science that lies between a successful print and nuclear service.</p>
+        <ul class="links"><li><a href="https://ipi.illinois.edu/2026/09/02/printable-isnt-licensable-mapping-the-real-path-to-3d-printed-nuclear-reactor-parts/">Read the IPI announcement</a></li><li><a href="research/additive-manufacturing.html">The research behind it</a></li></ul>
+        <figure><div class="plate"><img src="figures/am-graphical-abstract.webp" width="1065" height="424" alt="Graphical abstract of the additive manufacturing review: five processes, ten material classes and four steps from printability to nuclear qualification." loading="lazy"></div><figcaption>Graphical abstract, Mahrous et al., SSRN preprint (2026).</figcaption></figure>
+      </div>
+    </article>
+    <article class="news-item">
+      <div>
+        <p class="meta">Research update, SSRN preprint, 2026</p>
+        <h3><a href="https://ssrn.com/abstract=7383499">What does reactor qualification require?</a></h3>
+      </div>
+      <div class="body">
+        <p>Our companion review, now available as a preprint, examines irradiation evidence for printed nuclear materials and refractory high-entropy alloys.</p>
+        <ul class="links"><li><a href="https://ssrn.com/abstract=7383499">Read the preprint</a></li><li><a href="research/irradiation-qualification.html">The research behind it</a></li></ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="chapter surface" id="publications">
+  <div class="wrap">
+    <div class="chapter-open">
+      <h2>Publications and preprints</h2>
+      <p><a href="https://scholar.google.com/citations?user=MtrVfGwAAAAJ">Google Scholar profile</a></p>
+    </div>
+    <ol class="pubs">
+      <li>
+        <p class="meta">Journal article, 2026</p>
+        <div>
+          <h3>A self-consistent hybrid global–2D model for SF<sub>6</sub>/Ar inductively coupled plasma etchers with neural-network surrogate acceleration</h3>
+          <p>M. A. Abdelghany, <b>Z. Ngan</b> and D. Qerimi. J. Phys. D: Applied Physics 59, 375103</p>
+          <ul class="links"><li><a href="https://doi.org/10.1088/1361-6463/ae9f67">Article</a></li><li><a href="https://doi.org/10.5281/zenodo.22116275">Code and data</a></li><li><a href="https://ipi.illinois.edu/2026/08/31/new-article-from-ipi/">IPI announcement</a></li><li><a href="research/digital-twin.html">Research story</a></li></ul>
+        </div>
+      </li>
+      <li>
+        <p class="meta">Preprint, 2026</p>
+        <div>
+          <h3>Additive Manufacturing of Nuclear Structural Materials: Process Physics, Printability, and Microstructural Evolution</h3>
+          <p>M. A. Mahrous, D. Qerimi, M. A. Abdelghany, I. Jasiuk, <b>Z. Ngan</b>, M. Y. Hawary and B. Matthews. SSRN</p>
+          <ul class="links"><li><a href="https://doi.org/10.2139/ssrn.7095098">Preprint</a></li><li><a href="https://ipi.illinois.edu/2026/09/02/printable-isnt-licensable-mapping-the-real-path-to-3d-printed-nuclear-reactor-parts/">IPI announcement</a></li><li><a href="research/additive-manufacturing.html">Research story</a></li></ul>
+        </div>
+      </li>
+      <li>
+        <p class="meta">Preprint, 2026</p>
+        <div>
+          <h3>Irradiation Behavior and Qualification of Additively Manufactured Nuclear Structural Materials and Refractory High-Entropy Alloys</h3>
+          <p>M. A. Abdelghany, M. A. Mahrous, M. Y. Hawary, <b>Z. Ngan</b>, I. Jasiuk and D. Qerimi. SSRN</p>
+          <ul class="links"><li><a href="https://doi.org/10.2139/ssrn.7383499">Preprint</a></li><li><a href="research/irradiation-qualification.html">Research story</a></li></ul>
+        </div>
+      </li>
+      <li>
+        <p class="meta">Conference poster, 2025</p>
+        <div>
+          <h3>Digital Twin Plasma Model for ICP Reactors: Integrated Multi-Physics and ML-Driven Optimization</h3>
+          <p>M. Abdelghany, <b>Z. Ngan</b> and D. Qerimi. Poster PS-ThP-22, AVS 71st International Symposium and Exhibition, Charlotte, 25 September 2025</p>
+        </div>
+      </li>
+      <li>
+        <p class="meta">Manuscript, status to be confirmed</p>
+        <div>
+          <h3>Is Artificial Intelligence Saving Lives? A Meta-Analysis of Real-World Clinical Impact</h3>
+          <p>Chouffani El Fassi, <b>Ngan</b>, Alzouby et al.</p>
+          <ul class="links"><li><a href="research/clinical-ai.html">Research story</a></li></ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="chapter surface dark" id="showcase">
+  <div class="wrap explorer">
+    <div>
+      <h2>Explore a plasma reactor</h2>
+      <p class="lead" style="margin-top:20px">Change the drive or the spread and watch the field respond. The outline follows the reactor in our paper.</p>
+      <p class="meta" style="margin-top:14px">The field itself is a conceptual illustration. It is not a solver output or a measurement.</p>
+      <div class="controls" role="group" aria-label="Plasma illustration controls">
+        <div class="choices">
+          <button type="button" data-mode="density" aria-pressed="true">Electron density</button>
+          <button type="button" data-mode="temperature" aria-pressed="false">Electron energy</button>
+          <button type="button" id="motion">Pause</button>
+        </div>
+        <div class="control"><label for="power">Relative drive</label><input id="power" type="range" min="20" max="100" value="72"><output id="powerVal" for="power">72%</output></div>
+        <div class="control"><label for="spread">Field spread</label><input id="spread" type="range" min="30" max="100" value="58"><output id="spreadVal" for="spread">58%</output></div>
+      </div>
+    </div>
+    <div>
+      <div class="plot"><canvas id="plasma" width="1280" height="845" role="img" aria-label="Illustrative plasma field in a reactor cross-section: a narrow quartz tube with coils on both sides opens into a wide chamber with a wafer near its floor."></canvas></div>
+      <div class="scale" aria-hidden="true"><span>Low</span><span></span><span>High</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter surface" id="background">
+  <div class="wrap">
+    <div class="chapter-open"><h2>Research and education</h2></div>
+    <div class="places">
+      <div>
+        <div class="mark"><img src="logo-ipi.png" width="743" height="431" alt="Illinois Plasma Institute logo" loading="lazy"></div>
+        <h3><a href="https://ipi.illinois.edu/">Illinois Plasma Institute</a></h3>
+        <p>Research assistant in plasma modeling and scientific machine learning, 2025 to present</p>
+      </div>
+      <div>
+        <div class="mark"><img src="logo-berkeley-seal.svg" width="108" height="108" alt="Seal of the University of California, Berkeley" loading="lazy"></div>
+        <h3><a href="https://www.berkeley.edu/">UC Berkeley</a></h3>
+        <p>MEng in Nuclear Engineering, 2023</p>
+      </div>
+      <div>
+        <div class="mark"><img src="logo-cityu.svg" width="180" height="107" alt="City University of Hong Kong logo" loading="lazy"></div>
+        <h3><a href="https://www.cityu.edu.hk/">City University of Hong Kong</a></h3>
+        <p>BEng in Nuclear and Risk Engineering, 2022</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter surface contact-chapter" id="contact">
+  <div class="wrap chapter-open" style="margin-bottom:0">
+    <h2>Let’s talk about the physics</h2>
+    <div>
+      <p class="lead">I’m interested in new research in computational plasma physics, fusion energy, materials and physics-informed machine learning, in universities and in industry.</p>
+      <a class="mail" href="mailto:kaingan8@berkeley.edu">kaingan8@berkeley.edu</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="name" href="index.html">Zachariah Ngan</a>
+        <p>Computational physics and nuclear engineering</p>
+      </div>
+      <ul>
+        <li><a href="research/index.html">Research</a></li>
+        <li><a href="index.html#publications">Publications</a></li>
+        <li><a href="index.html#press">Press and news</a></li>
+      </ul>
+      <ul>
+        <li><a href="Zachariah_Ngan_Academic_CV.pdf" download>Academic CV</a></li>
+        <li><a href="https://scholar.google.com/citations?user=MtrVfGwAAAAJ">Google Scholar</a></li>
+        <li><a href="https://orcid.org/0000-0002-2434-2043">ORCID</a></li>
+      </ul>
+      <ul>
+        <li><a href="mailto:kaingan8@berkeley.edu">kaingan8@berkeley.edu</a></li>
+        <li><a href="https://www.linkedin.com/in/zachariah-nuclear/">LinkedIn</a></li>
+        <li><a href="https://github.com/ngankait-art">GitHub</a></li>
+      </ul>
+    </div>
+    <p class="copyright">© 2026 Zachariah Ngan</p>
+  </div>
+</footer>
+</body>
+</html>

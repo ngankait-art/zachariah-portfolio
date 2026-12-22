@@ -1,1 +1,197 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A useful digital twin needs to be accurate enough to trust and fast enough to explore."><title>Faster scientific simulations | Zachariah Ngan</title><link rel="stylesheet" href="../atlas.css?v=3"></head><body class="story-page"><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap masthead"><a class="wordmark" href="../index.html"><img src="../approved-multilingual-seal.png" alt="Personal seal"><span>Zachariah Ngan<small>Computational physics &amp; nuclear engineering</small></span></a><a class="mast-cv" href="../Zachariah_Ngan_Academic_CV.pdf" download>Academic CV <span>↗</span></a></div><div class="navigation"><nav class="wrap nav-row" aria-label="Main navigation"><a href="../index.html#about">About</a><a href="../research/index.html" aria-current="page">Research</a><a href="../index.html#publications">Publications</a><a href="../index.html#press">Press &amp; news</a><a href="../index.html#showcase">Visualizations</a><a href="../index.html#contact">Contact</a></nav></div></header><main id="main"><section class="story-hero"><div class="wrap"><a class="back" href="index.html">← All research</a><div class="story-hero-grid"><div><p class="topic">Scientific machine learning · Illinois Plasma Institute</p><h1>Faster scientific simulations</h1><p class="standfirst">A useful digital twin needs to be accurate enough to trust and fast enough to explore.</p></div><figure class="hero-art art"><img src="../figures/fluorine-density.png" alt="Surrogate validation, Fig. 21, Abdelghany, Ngan &amp; Qerimi (2026) · CC BY 4.0"><figcaption>Surrogate validation, Fig. 21, Abdelghany, Ngan &amp; Qerimi (2026) · CC BY 4.0</figcaption></figure></div></div></section><div class="wrap story-body"><aside class="story-sidebar"><nav aria-label="Story chapters"><a href="#chapter-1">Why speed becomes a scientific problem</a><a href="#chapter-2">Learning from the physics rather than replacing it</a><a href="#chapter-3">My contribution</a><a href="#chapter-4">Testing the approximation</a><a href="#chapter-5">Beyond a fast prediction</a><a href="#resources">Publications &amp; resources</a></nav></aside><article class="story-text"><section id="chapter-1"><h2>Why speed becomes a scientific problem</h2><p>A detailed physics calculation can be valuable for understanding one operating condition. But reactor recipe exploration requires many evaluations across pressure, power and gas composition. Repeatedly solving the governing equations can become a bottleneck, even when a single calculation is manageable.</p></section><section id="chapter-2"><h2>Learning from the physics rather than replacing it</h2><p>The hybrid reactor solver provides numerical reference cases. A neural surrogate learns the mapping between the operating inputs and the predicted plasma quantities. The physics model remains the source of the reference predictions, so the learned model is a computational shortcut, not an independent experimental measurement.</p></section><section id="chapter-3"><h2>My contribution</h2><p>I contributed to the collaborative modeling and benchmarking effort that produced the physical reference framework and supported interpretation of its outputs. The neural-network surrogate is reported in our joint Journal of Physics D paper.</p></section><section id="chapter-4"><h2>Testing the approximation</h2><p>The published study evaluates predictions against reference solver outputs, including effective electron temperature and fluorine density. The reported median relative effective electron-temperature error is about 0.41% in the study benchmark. Errors and runtime improvements depend on the evaluated conditions and computational environment.</p><div class="evidence-note"><strong>0.41%</strong><span>Reported median relative error for effective electron temperature in the publication benchmark.</span></div></section><section id="chapter-5"><h2>Beyond a fast prediction</h2><p>A model that works on familiar inputs may fail outside its training domain. Further deployment therefore requires attention to operating-domain coverage, uncertainty and independent validation. That distinction is what makes machine learning useful for physics rather than merely impressive as a demonstration.</p></section><section id="resources"><h2>Publications &amp; resources</h2><div class="resource-links"><a class="resource-link" href="https://doi.org/10.1088/1361-6463/ae9f67" target="_blank" rel="noopener">Read the journal article <span aria-hidden="true">↗</span></a><a class="resource-link" href="https://ipi.illinois.edu/2026/08/31/new-article-from-ipi/" target="_blank" rel="noopener">IPI research announcement <span aria-hidden="true">↗</span></a><a class="resource-link" href="https://doi.org/10.5281/zenodo.22116275" target="_blank" rel="noopener">Model implementation and trained weights <span aria-hidden="true">↗</span></a></div></section></article></div><section class="related wrap"><h2>Related research</h2><div><a href="digital-twin.html"><span>PLASMA PHYSICS</span><strong>Hybrid global–2D plasma digital twin</strong><b>→</b></a><a href="electron-kinetics.html"><span>KINETIC PLASMA PHYSICS</span><strong>Electron kinetics with PIC–MCC</strong><b>→</b></a><a href="fusion-magnets.html"><span>UC BERKELEY</span><strong>Irradiation of fusion magnet materials</strong><b>→</b></a></div></section></main><footer class="site-footer"><div class="wrap footer-columns"><div><a class="footer-name" href="../index.html">Zachariah Ngan</a><p>Computational physics · Nuclear engineering</p></div><nav aria-label="Footer navigation"><a href="../research/index.html">Research</a><a href="../index.html#publications">Publications</a><a href="../index.html#press">Press &amp; news</a></nav><div><a href="mailto:kaingan8@berkeley.edu">kaingan8@berkeley.edu</a><a href="https://www.linkedin.com/in/zachariah-nuclear/">LinkedIn ↗</a><a href="https://github.com/ngankait-art">GitHub ↗</a></div></div><div class="wrap copyright">© 2026 Zachariah Ngan</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faster scientific simulations | Zachariah Ngan</title>
+<meta name="description" content="A neural-network surrogate trained on a physics solver predicts plasma states 531 times faster in the published benchmark.">
+<meta name="author" content="Zachariah Ngan">
+<meta name="theme-color" content="#0a0f16">
+<link rel="canonical" href="https://ngankait-art.github.io/zachariah-portfolio/research/surrogate-modeling.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Faster scientific simulations | Zachariah Ngan">
+<meta property="og:description" content="A neural-network surrogate trained on a physics solver predicts plasma states 531 times faster in the published benchmark.">
+<meta property="og:url" content="https://ngankait-art.github.io/zachariah-portfolio/research/surrogate-modeling.html">
+<meta property="og:image" content="https://ngankait-art.github.io/zachariah-portfolio/film-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../atlas.css?v=4">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../atlas.js?v=4" defer></script>
+</head>
+<body class="story-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap masthead">
+    <a class="wordmark" href="../index.html">Zachariah Ngan</a>
+    <span class="descriptor">Computational physics and nuclear engineering</span>
+    <ul class="links">
+      <li><a href="../Zachariah_Ngan_Academic_CV.pdf" download>Academic CV</a></li>
+      <li><a href="https://scholar.google.com/citations?user=MtrVfGwAAAAJ">Google Scholar</a></li>
+      <li><a href="https://www.linkedin.com/in/zachariah-nuclear/">LinkedIn</a></li>
+    </ul>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  </div>
+  <nav class="site-nav" id="site-nav" aria-label="Main">
+    <div class="wrap nav-row">
+      <details class="fields is-current">
+        <summary>Research</summary>
+        <div class="panel"><div class="wrap panel-grid">
+        <div><a class="directory-link" href="../research/index.html">All eight research stories</a></div>
+        <div>
+          <p>Plasma physics and computation</p>
+          <ul>
+            <li><a href="../research/digital-twin.html">Plasma digital twins</a></li>
+            <li><a href="../research/surrogate-modeling.html" aria-current="page">Faster scientific simulations</a></li>
+            <li><a href="../research/electron-kinetics.html">Following the electrons</a></li>
+          </ul>
+        </div>
+        <div>
+          <p>Materials under irradiation</p>
+          <ul>
+            <li><a href="../research/helium-interfaces.html">Helium bubbles at alloy interfaces</a></li>
+            <li><a href="../research/fusion-magnets.html">Materials for fusion magnets</a></li>
+            <li><a href="../research/additive-manufacturing.html">Beyond printability</a></li>
+            <li><a href="../research/irradiation-qualification.html">Evidence for reactor qualification</a></li>
+          </ul>
+        </div>
+        <div>
+          <p>Evidence beyond physics</p>
+          <ul>
+            <li><a href="../research/clinical-ai.html">Does AI improve clinical outcomes?</a></li>
+          </ul>
+        </div>
+        </div></div>
+      </details>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#press">Press and news</a>
+      <a href="../index.html#showcase">Visualizations</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="nav-name" href="../index.html">Zachariah Ngan</a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<article>
+<header class="story-head dark">
+  <div class="wrap head-split">
+    <div>
+      <p class="crumb"><a href="index.html#plasma">Plasma physics and computation</a></p>
+      <h1>Faster scientific simulations</h1>
+      <p class="standfirst">A useful digital twin needs to be accurate enough to trust and fast enough to explore.</p>
+    </div>
+    <figure>
+    <div class="timing">
+      <div class="row"><p><span>Chemistry and transport solve</span><strong>7.76 s</strong></p><div class="track"><i style="width:100%"></i></div></div>
+      <div class="row fast"><p><span>Neural network ensemble</span><strong>14.6 ms</strong></p><div class="track"><i style="width:.188%"></i></div></div>
+    </div>
+    <figcaption>Time to evaluate one operating point, drawn to scale. The network is 531 times faster in the published workstation GPU benchmark. <span class="credit"><a href="https://doi.org/10.1088/1361-6463/ae9f67">Abdelghany, Ngan and Qerimi, J. Phys. D 59, 375103 (2026)</a>, CC BY 4.0.</span></figcaption></figure>
+  </div>
+</header>
+<div class="surface">
+  <div class="wrap">
+    <dl class="facts">
+      <div><dt>Where</dt><dd>Illinois Plasma Institute, University of Illinois Urbana-Champaign</dd></div>
+      <div><dt>With</dt><dd>Muhammad Abdelghany and Dren Qerimi</dd></div>
+      <div><dt>My role</dt><dd>Physical reference modeling, benchmarking and surrogate evaluation</dd></div>
+      <div><dt>Status</dt><dd>Published in J. Phys. D: Applied Physics, 2026</dd></div>
+    </dl>
+    <div class="story-body">
+      <nav class="story-nav" aria-label="In this story">
+        <ol>
+        <li><a href="#speed">Why speed matters</a></li>
+        <li><a href="#learning">Learning from the solver</a></li>
+        <li><a href="#testing">Testing the shortcut</a></li>
+        <li><a href="#contribution">My contribution</a></li>
+        <li><a href="#limits">What the numbers do not say</a></li>
+        <li><a href="#next">The next question</a></li>
+        <li><a href="#sources">Paper, code and coverage</a></li>
+        </ol>
+      </nav>
+      <div class="prose">
+<section id="speed">
+  <h2>Why speed becomes a scientific problem</h2>
+  <p>One operating point takes the chemistry and transport solver 7.76 seconds. That is quick for a physics calculation. But a reactor recipe has a pressure, a power and a gas composition, and understanding it means varying all of them.</p>
+  <p>A thousand points, solved one after another, take a little over two hours. At 14.6 milliseconds each, the same thousand take about 15 seconds. The difference changes which questions are practical to ask.</p>
+</section>
+<section id="learning">
+  <h2>Learning from the physics rather than replacing it</h2>
+  <p>The <a href="digital-twin.html">hybrid reactor model</a> supplies the reference cases. A neural network ensemble, written in PyTorch, learns the mapping from operating conditions to plasma quantities. The physics model remains the source of truth, so the network is a computational shortcut. It is not an independent measurement of the reactor.</p>
+</section>
+<section id="testing">
+  <h2>Testing the approximation</h2>
+  <p>The published study compares the network with solver outputs across the benchmark. For effective electron temperature, the median relative error is about 0.41%. For the densities of fluorine and SF<sub>6</sub>, the comparison is shown below. Each point is one operating condition, and a perfect surrogate would place every point on the diagonal.</p>
+  <figure class="w-l"><div class="two-up"><div class="plate light-plate"><img src="../figures/fluorine-density.png" width="696" height="522" alt="Surrogate against solver fluorine density on logarithmic axes. Points lie along the diagonal. Ensemble RMSE 0.00541." loading="lazy"></div><div class="plate light-plate"><img src="../figures/sulfur-hexafluoride-density.png" width="696" height="522" alt="Surrogate against solver SF6 density on logarithmic axes. Points lie along the diagonal. Ensemble RMSE 0.00757." loading="lazy"></div></div>
+    <figcaption>Surrogate predictions against the solver for fluorine, left, and SF<sub>6</sub>, right. Errors are in log<sub>10</sub> units. <span class="credit">Fluorine panel: <a href="https://doi.org/10.1088/1361-6463/ae9f67">Abdelghany, Ngan and Qerimi, J. Phys. D 59, 375103 (2026)</a>, Fig. 21, CC BY 4.0. SF<sub>6</sub> panel from the same study.</span></figcaption></figure>
+</section>
+<section id="contribution">
+  <h2>My contribution</h2>
+  <div class="shares">
+    <div><h3>What I did</h3><p>I contributed to the modeling and benchmarking that produced the physical reference framework, evaluated the surrogate’s plasma-state predictions, and supported the interpretation of its outputs.</p></div>
+    <div><h3>What the team did</h3><p>The neural-network surrogate is reported jointly in our Journal of Physics D article, with Muhammad Abdelghany as first author and Dren Qerimi.</p></div>
+  </div>
+</section>
+<section id="limits">
+  <h2>What the numbers do not say</h2>
+  <p>These errors measure agreement with the solver, not with a reactor. Any physics the solver leaves out, the network leaves out too. Speed also depends on the hardware and on which calculation is used for comparison, here the standalone chemistry and transport solve.</p>
+  <p>A model that works on familiar inputs may fail outside its training domain. Using it further means checking how well the operating domain is covered, quantifying uncertainty and validating independently.</p>
+</section>
+<section id="next">
+  <h2>The next question</h2>
+  <p>I am now looking at how physical constraints can be built into surrogates for low-temperature plasma kinetics and transport. The aim is to reduce repeated kinetic solves, and to find out how well predictions transfer to conditions the network has not seen.</p>
+</section>
+<section id="sources">
+  <h2>Paper, code and coverage</h2>
+  <ul class="sources">
+    <li><a href="https://doi.org/10.1088/1361-6463/ae9f67">A self-consistent hybrid global–2D model for SF<sub>6</sub>/Ar inductively coupled plasma etchers with neural-network surrogate acceleration</a><span>Journal article. J. Phys. D: Applied Physics 59, 375103 (2026)</span></li>
+    <li><a href="https://doi.org/10.5281/zenodo.22116275">Model implementation and trained weights</a><span>Zenodo archive</span></li>
+    <li><a href="https://ipi.illinois.edu/2026/08/31/new-article-from-ipi/">New article from IPI</a><span>Announcement, Illinois Plasma Institute, 31 August 2026</span></li>
+  </ul>
+</section>
+      </div>
+    </div>
+  </div>
+</div>
+</article>
+<nav class="onward dark" aria-label="More research">
+  <div class="wrap onward-next">
+    <p>Both models describe the electrons with a single effective temperature. What does that leave out?</p>
+    <a href="electron-kinetics.html" rel="next">Following the electrons</a>
+  </div>
+  <div class="wrap">
+    <div class="onward-more"><ul class="links">
+      <li>Previous story: <a href="digital-twin.html" rel="prev">Plasma digital twins</a></li>
+      <li><a href="index.html">All research</a></li>
+    </ul></div>
+  </div>
+</nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="name" href="../index.html">Zachariah Ngan</a>
+        <p>Computational physics and nuclear engineering</p>
+      </div>
+      <ul>
+        <li><a href="../research/index.html">Research</a></li>
+        <li><a href="../index.html#publications">Publications</a></li>
+        <li><a href="../index.html#press">Press and news</a></li>
+      </ul>
+      <ul>
+        <li><a href="../Zachariah_Ngan_Academic_CV.pdf" download>Academic CV</a></li>
+        <li><a href="https://scholar.google.com/citations?user=MtrVfGwAAAAJ">Google Scholar</a></li>
+        <li><a href="https://orcid.org/0000-0002-2434-2043">ORCID</a></li>
+      </ul>
+      <ul>
+        <li><a href="mailto:kaingan8@berkeley.edu">kaingan8@berkeley.edu</a></li>
+        <li><a href="https://www.linkedin.com/in/zachariah-nuclear/">LinkedIn</a></li>
+        <li><a href="https://github.com/ngankait-art">GitHub</a></li>
+      </ul>
+    </div>
+    <p class="copyright">© 2026 Zachariah Ngan</p>
+  </div>
+</footer>
+</body>
+</html>

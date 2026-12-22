@@ -127,9 +127,6 @@
 .profile-section{padding:49px 0 56px}
 .profile-section .hero-grid{max-width:910px}
 .profile-section .profile-name{display:flex;align-items:center;flex-wrap:wrap;gap:.2em .34em}
-.chinese-name{display:inline-flex;align-items:center;flex:none}
-.chinese-name img{display:block;height:clamp(40px,4.4vw,62px);width:auto;object-fit:contain}
-[data-theme="dark"] .chinese-name img{filter:brightness(1.55)}
 @media(max-width:840px){
  .opening-film{width:calc(100% - 32px);grid-template-columns:1fr;margin-top:12px}
  .opening-film .film-details{padding:20px 22px;flex-direction:row;gap:18px;align-items:center;justify-content:space-between}
@@ -143,20 +140,7 @@
  .profile-section .profile-name{font-size:43px}
 }
 
-/* Traditional top-to-bottom Chinese name inscription. */
 .profile-section .profile-name{gap:.18em .38em;align-items:center}
-.chinese-name img{width:auto;height:clamp(88px,8vw,112px);max-width:unset}
-@media(max-width:720px){.chinese-name img{height:84px}}
-@media(max-width:420px){.chinese-name img{height:74px}}
 
-/* Seal signature: surname at right, two given-name glyphs stacked at left. */
 .profile-section .profile-name{gap:.23em .32em}
-.chinese-name img{height:clamp(66px,6vw,86px);width:auto;max-width:unset}
-[data-theme="dark"] .chinese-name img{filter:none}
-@media(max-width:720px){.chinese-name img{height:66px}}
-@media(max-width:420px){.chinese-name img{height:58px}}
 
-/* Three-script personal seal, sized so the smaller lettering remains legible. */
-.chinese-name img{height:clamp(103px,9vw,130px);width:auto}
-@media(max-width:720px){.chinese-name img{height:95px}}
-@media(max-width:420px){.chinese-name img{height:80px}}
