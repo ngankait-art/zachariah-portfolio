@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Evidence for reactor qualification | Zachariah Ngan</title>
-<meta name="description" content="A companion review of irradiation evidence for additively manufactured nuclear materials and refractory high-entropy alloys.">
+<meta name="description" content="A review of irradiation evidence for additively manufactured nuclear materials and refractory high-entropy alloys, judged endpoint by endpoint.">
 <meta name="author" content="Zachariah Ngan">
 <meta name="theme-color" content="#0a0f16">
 <link rel="canonical" href="https://ngankait-art.github.io/zachariah-portfolio/research/irradiation-qualification.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Evidence for reactor qualification | Zachariah Ngan">
-<meta property="og:description" content="A companion review of irradiation evidence for additively manufactured nuclear materials and refractory high-entropy alloys.">
+<meta property="og:description" content="A review of irradiation evidence for additively manufactured nuclear materials and refractory high-entropy alloys, judged endpoint by endpoint.">
 <meta property="og:url" content="https://ngankait-art.github.io/zachariah-portfolio/research/irradiation-qualification.html">
 <meta property="og:image" content="https://ngankait-art.github.io/zachariah-portfolio/film-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -75,23 +75,17 @@
 <main id="main">
 <article>
 <header class="story-head dark">
-  <div class="wrap head-split">
-    <div>
-      <p class="crumb"><a href="index.html#materials">Materials under irradiation</a></p>
+  <div class="wrap">
+    <p class="crumb"><a href="index.html#materials">Materials under irradiation</a></p>
+    <div class="head-stack">
       <h1>Evidence for reactor qualification</h1>
       <p class="standfirst">How much irradiation evidence is needed before a printed alloy can be trusted in a nuclear environment?</p>
     </div>
-    <figure>
-    <table class="evidence">
-      <thead><tr><th scope="col">Material and question</th><th scope="col">Evidence today</th><th scope="col">What it rests on, or lacks</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Printed 316L steel, mechanical response</th><td>Comparatively strong</td><td>Neutron irradiation data on laser powder bed fusion material</td></tr>
-        <tr><th scope="row">Printed 316L steel, swelling and stress-corrosion cracking</th><td>Less mature</td><td>Not yet matched by equivalent evidence</td></tr>
-        <tr><th scope="row">Refractory high-entropy alloys</th><td>Promising</td><td>Ion irradiation studies</td></tr>
-        <tr><th scope="row">Printed WTaCrV-family alloys</th><td>Open</td><td>No comprehensive data in a reactor spectrum</td></tr>
-      </tbody>
-    </table>
-    <figcaption>Where the evidence stands, summarized from the review’s conclusions. A reading guide, not a rating scale.</figcaption></figure>
+    <div class="head-figure"><figure class="">
+    <div class="plate "><img src="../figures/irr-fig01-damage-pathways.webp" width="2000" height="1113" alt="Three-panel schematic. A neutron strikes a lattice atom and starts a cascade of vacancies and displaced atoms. The survivors then recombine, cluster into voids and loops, or are absorbed at boundaries. In printed steel, a network of cell walls surrounds the cascade, and an inset shows a sink strength about one hundred times that of wrought steel."></div>
+    <figcaption>How radiation damage begins. A neutron sets off a cascade, (a). The defects that survive recombine, cluster or are absorbed, (b). Printed steel offers many more places to absorb them, (c). Whether that helps is the question the review examines, and more sinks do not settle it by themselves. <a href="../figures/irr-fig01-damage-pathways.webp">View full size</a>.
+    <span class="credit"><a href="https://doi.org/10.2139/ssrn.7383499">Abdelghany et al., SSRN preprint (2026)</a>, Fig. 1, CC BY-NC-ND. Figure reproduced unchanged.</span></figcaption>
+  </figure></div>
   </div>
 </header>
 <div class="surface">
@@ -99,7 +93,7 @@
     <dl class="facts">
       <div><dt>Where</dt><dd>University of Illinois Urbana-Champaign and NC State University</dd></div>
       <div><dt>With</dt><dd>Abdelghany, Mahrous, Hawary, Jasiuk and Qerimi</dd></div>
-      <div><dt>My role</dt><dd>Co-author of the literature synthesis</dd></div>
+      <div><dt>My role</dt><dd>Co-author: investigation, drafting and editing</dd></div>
       <div><dt>Status</dt><dd>SSRN preprint, not peer reviewed</dd></div>
     </dl>
     <div class="story-body">
@@ -107,52 +101,149 @@
         <ol>
         <li><a href="#service">From manufacture to service</a></li>
         <li><a href="#mechanisms">Sinks are not a guarantee</a></li>
+        <li><a href="#crystal">Two crystals, two answers</a></li>
         <li><a href="#evidence">Where evidence is strongest</a></li>
         <li><a href="#surrogates">Why ions are not neutrons</a></li>
+        <li><a href="#refractory">A rougher landscape</a></li>
+        <li><a href="#modeling">What simulation can add</a></li>
+        <li><a href="#roadmap">What to measure next</a></li>
         <li><a href="#contribution">My contribution</a></li>
         <li><a href="#limits">What it does not claim</a></li>
-        <li><a href="#next">What needs to happen next</a></li>
-        <li><a href="#sources">Preprint and related news</a></li>
+        <li><a href="#sources">Preprint and sources</a></li>
         </ol>
       </nav>
       <div class="prose">
 <section id="service">
   <h2>From manufacture to service</h2>
-  <p>Our <a href="additive-manufacturing.html">first review</a> asked how a manufacturing route shapes a material. This one asks what happens to that material under radiation: which mechanisms are supported by evidence, and which combinations of material and process are ready for deeper qualification work?</p>
+  <p>Our <a href="additive-manufacturing.html">first review</a> asked how a manufacturing route shapes a material. This one asks what radiation then does to it, and how much of what is believed has actually been measured.</p>
+  <p>Dose is counted in displacements per atom, or dpa: how many times, on average, each atom has been knocked out of place. The components closest to a reactor core can accumulate tens of dpa over their service lives. The question throughout is which results on printed alloys reach that far, and which were obtained with ions rather than neutrons.</p>
 </section>
 <section id="mechanisms">
   <h2>More sinks do not guarantee less damage</h2>
-  <p>Printed metals carry the marks of rapid cooling: dense tangles of dislocations, fine cells and many interfaces. Each can absorb the defects that radiation creates, and it is tempting to conclude that printed alloys must resist radiation better.</p>
-  <p>The review examines why that does not follow automatically. Swelling, hardening, segregation, helium embrittlement and irradiation creep compete with one another, and a feature that helps with one may not help with the next. My CityU project offers a small example: <a href="helium-interfaces.html">interfaces gathered the helium</a>, and that alone did not settle whether the alloy was better off for it.</p>
+  <p>A 1 MeV neutron can hand an iron atom about 70 keV, enough to displace several hundred others in a few trillionths of a second. Most of them fall back into place. The rest are vacancies and stray atoms that wander until they meet each other, gather into voids and loops, or are absorbed by some feature of the microstructure, a sink.</p>
+  <p>Printed 316L steel is full of dislocations, and by the review’s estimate they give it about a hundred times the sink strength of annealed wrought steel. It is tempting to conclude that it must resist radiation better.</p>
+  <p>The review explains why that does not follow. Dislocations absorb stray atoms slightly more readily than vacancies, and the vacancies left over are what voids grow from. What matters is the balance between kinds of sink, and not only their number. One published comparison makes the point well. Printed and cold-worked 316L went into an ion beam with similar dislocation densities. The cold-worked network suppressed swelling, while the printed cell walls may have increased it.</p>
+  <p>My CityU project offers a small parallel: <a href="helium-interfaces.html">interfaces gathered the helium</a>, and that alone did not settle whether the alloy was better off for it.</p>
+</section>
+<section id="crystal">
+  <h2>Two crystal structures, two expected answers</h2>
+  <p>The advantage, where it exists, depends on the crystal. Austenitic stainless steels can go into service with much of their printed structure intact. After heavy-ion irradiation to 220 dpa at 450 °C, traces of the cells could still be seen.</p>
+  <p>Ferritic-martensitic steels are different. They need a high-temperature heat treatment before use, and it coarsens the very features that printing refined. In printed HT9 steel, grains grew from about 3 to 22 µm. The review therefore expects little printing advantage to survive in these steels. That is a prediction, and no matched irradiation test has yet checked it.</p>
+  <figure class="w-l">
+    <div class="plate light-plate"><img src="../figures/irr-fig03-fcc-bcc-sinks.webp" width="2000" height="1036" alt="Two-panel schematic. Left, face-centered cubic austenitic steel: vacancies and interstitials move toward a grain boundary and printed cell walls. Right, body-centered cubic ferritic-martensitic steel: loops nucleate along prior-austenite, packet and lath boundaries, and normalizing and tempering erases the printed cells." loading="lazy"></div>
+    <figcaption>Why the same idea may work in one steel and not another. In the austenitic steel, left, recombination at the cell walls is proposed and not established. In the ferritic-martensitic steel, right, the absence of a benefit is a prediction. <a href="../figures/irr-fig03-fcc-bcc-sinks.webp">View full size</a>.
+    <span class="credit"><a href="https://doi.org/10.2139/ssrn.7383499">Abdelghany et al., SSRN preprint (2026)</a>, Fig. 3, CC BY-NC-ND. Figure reproduced unchanged.</span></figcaption>
+  </figure>
 </section>
 <section id="evidence">
   <h2>Where the evidence is strongest</h2>
-  <p>Among the pairings assessed, 316L steel made by laser powder bed fusion has comparatively strong neutron-based evidence for its mechanical response. Even there, swelling and stress-corrosion cracking are less well supported.</p>
-  <p>Refractory high-entropy alloys look promising in ion irradiation studies. Ion beams are fast and controlled, but they are not a reactor, and additively manufactured alloys of the WTaCrV family lack comprehensive data in a reactor spectrum.</p>
+  <p>The review does not give a material one overall grade. A tensile test says nothing about swelling, so each property is judged on its own evidence, and a claim is only as strong as the weakest property it depends on.</p>
+  <p>Laser-printed 316L is the best-studied case. Neutron data now come from three reactors, HFIR, BR2 and ATR, and cover 0.11 to 10 dpa.</p>
+  <figure class="w-l">
+    <table class="evidence">
+      <thead><tr><th scope="col">Property of laser-printed 316L</th><th scope="col">Confidence</th><th scope="col">What it rests on</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Mechanical response</th><td>Moderate</td><td>Neutrons to 10 dpa. HFIR tests found strong hardening with no loss of total elongation. BR2 tests found a loss of ductility that varied with heat treatment</td></tr>
+        <tr><th scope="row">Swelling and dislocation loops</th><td>Low to moderate</td><td>Ions and protons only. Results depend on what the printed steel is compared with</td></tr>
+        <tr><th scope="row">Thermal properties</th><td>Low</td><td>One neutron study to 1.63 dpa, which found lower thermal diffusivity</td></tr>
+        <tr><th scope="row">Stress corrosion cracking</th><td>Low</td><td>Proton-irradiated samples. Early results favor the printed steel</td></tr>
+      </tbody>
+    </table>
+    <figcaption>One alloy, property by property. No printed material reaches high confidence for any property.
+    <span class="credit">Condensed from Tables 1 and 3 of <a href="https://doi.org/10.2139/ssrn.7383499">the review</a>. The scale runs from speculative through low and moderate to high.</span></figcaption>
+  </figure>
+  <p>That makes 316L the only printed material to reach moderate confidence, and for one property only. Elsewhere the record thins quickly.</p>
+  <figure class="w-l">
+    <table class="evidence">
+      <thead><tr><th scope="col">Other printed materials</th><th scope="col">Confidence</th><th scope="col">What exists today</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Nickel alloys 718 and 625</th><td>Low</td><td>Neutron screening of hardness and thermal properties. Helium embrittlement, their most serious risk, is unmeasured</td></tr>
+        <tr><th scope="row">Silicon carbide</th><td>Low</td><td>One technical report, to 2.3 dpa in HFIR, with no significant loss of strength</td></tr>
+        <tr><th scope="row">Refractory high-entropy alloys</th><td>Low</td><td>Two ion studies and no neutron data</td></tr>
+        <tr><th scope="row">Tungsten, oxide-strengthened, reduced-activation and FeCrAl alloys</th><td>Speculative</td><td>No irradiation data on printed material were identified</td></tr>
+      </tbody>
+    </table>
+    <figcaption>The wider field, for the properties that have been measured.
+    <span class="credit">Condensed from Table 3 of <a href="https://doi.org/10.2139/ssrn.7383499">the review</a>.</span></figcaption>
+  </figure>
 </section>
 <section id="surrogates">
   <h2>Why ion data need translating</h2>
-  <p>The step from ion beam to reactor is the difficult one. In the published work on <a href="fusion-magnets.html">fusion magnet materials</a>, helium implantation isolated one effect of neutrons, the gas they produce, with great clarity. What it leaves out is what a qualification case has to supply by other means.</p>
+  <p>Ion beams reach in hours or days a dose that takes years in a reactor. The review sets out four reasons why the results cannot simply be carried across.</p>
+  <ul>
+    <li>Damage arrives four to six orders of magnitude faster than it does inside a light-water reactor, which changes how defects recombine.</li>
+    <li>Heavy ions produce denser cascades than fission neutrons do.</li>
+    <li>The damaged layer is often only one or two micrometers deep, next to a free surface.</li>
+    <li>Ions do not breed helium inside the metal. Neutrons do, above all in alloys rich in nickel.</li>
+  </ul>
+  <p>A proton experiment on 316H steel shows both the value and the limits of such work. Conventional steel hardened sharply and then softened. The printed steel started harder and changed less. The test was done at room temperature, so it cannot say how the printed structure would fare in a hot reactor.</p>
+  <figure class="w-l">
+    <div class="plate light-plate"><img src="../figures/irr-fig02-proton-316h.webp" width="2200" height="1033" alt="Bar charts for conventional and printed 316H steel before irradiation, at 0.6 and at 6 dpa. Conventional hardness goes from about 187 to 302 to 180 on the Vickers scale. Printed hardness goes from about 295 to 228 to 244. Smaller charts show microstrain and dislocation density with wide error bars." loading="lazy"></div>
+    <figcaption>Measurement. Hardness, (a), and X-ray estimates of strain and dislocation density, (b), after proton irradiation at room temperature. This experiment was published by three of my co-authors and their colleagues. I am not among its authors. <a href="../figures/irr-fig02-proton-316h.webp">View full size</a>.
+    <span class="credit"><a href="https://doi.org/10.1016/j.jmrt.2024.11.060">Mahrous et al., J. Mater. Res. Technol. 33, 8306 (2024)</a>, CC BY 4.0, as adapted in <a href="https://doi.org/10.2139/ssrn.7383499">Abdelghany et al. (2026)</a>, Fig. 2.</span></figcaption>
+  </figure>
+  <p>The published work on <a href="fusion-magnets.html">fusion magnet materials</a> raises the same issue from the other side. Helium implantation isolated one effect of neutrons with great clarity, and what it left out has to be supplied by other means.</p>
+</section>
+<section id="refractory">
+  <h2>Refractory alloys and a rougher landscape</h2>
+  <p>High-entropy alloys mix several elements in comparable amounts. Those built from tungsten, tantalum, vanadium and their neighbors are candidates for surfaces that face a fusion plasma. In conventionally made samples and thin films, the WTaCrV family has shown some of the strongest resistance to ion damage of any class in the review.</p>
+  <p>One explanation is that every atomic site is slightly different. A defect moving through a pure metal sees a flat energy landscape. In a mixed lattice it sees a rough one, so it moves more slowly and is more likely to recombine. The details are still debated.</p>
+  <figure class="w-m">
+    <div class="plate light-plate"><img src="../figures/irr-fig04-complex-lattice.webp" width="2000" height="1334" alt="Two lattice diagrams. Left, a conventional alloy of identical atoms with a flat energy line, where defects spread freely and form loops and tetrahedra. Right, a five-element alloy of tungsten, tantalum, vanadium, chromium and hafnium with a wavy energy line, where defects follow winding paths back toward the cascade and few clusters form." loading="lazy"></div>
+    <figcaption>The proposed mechanism. In a uniform lattice, left, defects travel freely and cluster. In a mixed lattice, right, the varied surroundings slow them and favor recombination. A schematic, not a measurement. <a href="../figures/irr-fig04-complex-lattice.webp">View full size</a>.
+    <span class="credit"><a href="https://doi.org/10.2139/ssrn.7383499">Abdelghany et al., SSRN preprint (2026)</a>, Fig. 4, CC BY-NC-ND. Figure reproduced unchanged.</span></figcaption>
+  </figure>
+  <p>Printed versions have been irradiated in only two published studies, both with ions. In the first, Lang and co-workers implanted helium at 900 °C. Bubbles were largest in the two-element alloy and smaller in the three- and four-element alloys, until vanadium replaced molybdenum. Then the bubbles grew again, with vanadium gathered around them.</p>
+  <figure class="w-l">
+    <div class="plate light-plate"><img src="../figures/irr-fig06-helium-bubbles.webp" width="2200" height="1074" alt="Five electron micrographs of cross-sections beneath the irradiated surface, with 50 nanometer scale bars. Large dark bubbles fill the niobium–tantalum alloy. Bubbles are much finer in tungsten, in molybdenum–niobium–tantalum and in the version with added tungsten, and intermediate in the vanadium-bearing alloy. A plot shows calculated helium concentration peaking near 400 to 500 nanometers deep." loading="lazy"></div>
+    <figcaption>Measurement. Helium bubbles beneath the surface of printed tungsten and four printed alloys, (a) to (e). The profiles in (f) are calculated. More elements helped, until vanadium was added. <a href="../figures/irr-fig06-helium-bubbles.webp">View full size</a>.
+    <span class="credit"><a href="https://doi.org/10.3390/nano12122014">Lang et al., Nanomaterials 12, 2014 (2022)</a>, CC BY 4.0, as reproduced in <a href="https://doi.org/10.2139/ssrn.7383499">Abdelghany et al. (2026)</a>, Fig. 6.</span></figcaption>
+  </figure>
+  <p>In the second study, two printed alloys were taken above 100 dpa and showed no measurable bubbles or voids. That is encouraging. It is also two studies, no neutrons, and no comprehensive test of printed WTaCrV itself.</p>
+</section>
+<section id="modeling">
+  <h2>What simulation can add</h2>
+  <p>Reactor time is scarce, so part of the answer has to come from computation. Simulating a cascade means tracking millions of atoms, and the result is only as good as the forces between them. Quantum calculations are accurate and far too slow. Classical formulas are fast and struggle with alloys of four or five elements.</p>
+  <p>Machine-learned potentials sit in between. For tungsten, one tabulated form keeps most of the accuracy at close to the classical cost. No potential yet covers everything a printed refractory alloy needs: all its elements, helium and hydrogen, the plasma-facing surface, and the pores and segregation that printing leaves behind. It is the same trade between speed and trust that I work on in <a href="surrogate-modeling.html">surrogate models of plasma</a>.</p>
+  <figure class="w-m">
+    <div class="plate light-plate"><img src="../figures/irr-fig09-potentials.webp" width="2000" height="1344" alt="Map of simulation methods with fidelity on the vertical axis and computational reach on the horizontal. Density functional theory sits at high fidelity and very high cost. Machine-learned potentials fill the middle. Tabulated and classical potentials are cheapest. A dashed target for printed refractory alloys sits at high fidelity and low cost, marked as an open gap." loading="lazy"></div>
+    <figcaption>Accuracy against cost for the forces used in atomic simulation. Costs are approximate, and vertical positions are qualitative. The dashed target at upper right is where no current method reaches. <a href="../figures/irr-fig09-potentials.webp">View full size</a>.
+    <span class="credit"><a href="https://doi.org/10.2139/ssrn.7383499">Abdelghany et al., SSRN preprint (2026)</a>, Fig. 9, CC BY-NC-ND. Figure reproduced unchanged.</span></figcaption>
+  </figure>
+</section>
+<section id="roadmap">
+  <h2>What would have to be measured next</h2>
+  <p>The review ends with eleven priority experiments and four computational ones. Four needs stand out.</p>
+  <ul>
+    <li>A shared, public database of neutron results on printed alloys, always with matched conventional steel for comparison.</li>
+    <li>Neutron data on printed 316 steels beyond 10 dpa, with the microstructure examined and not only the strength. A campaign on 316H is under way at HFIR.</li>
+    <li>Creep under irradiation, which is essentially unmeasured in printed nuclear materials. Without it, a stressed part cannot be designed for the core.</li>
+    <li>Helium embrittlement in printed nickel alloys, and matched tests of printed and conventional refractory alloys.</li>
+  </ul>
+  <p>Several of these need five to eight years of reactor access. Some ion-beam and reporting work could start alongside them. The review describes licensing for use inside a reactor core as an undertaking of decades.</p>
+  <figure class="w-l">
+    <div class="plate light-plate"><img src="../figures/irr-fig08-hea-pipeline.webp" width="2000" height="1128" alt="Timeline from 2010 to 2032 with two tracks for high-entropy alloys, a fission program above and a fusion program below. Filled markers show published studies and reports from 2010 to 2026. Open diamonds in 2028 and 2030 mark proposed neutron campaigns. Curved arrows show methods passing between the tracks." loading="lazy"></div>
+    <figcaption>Two U.S. research tracks toward printed high-entropy alloys, one for fission and one for fusion. Some of the earlier entries concern conventional or thin-film material, and the 2022 Los Alamos entry is a technical report. The open diamonds in 2028 and 2030 are proposed neutron campaigns. They have not been carried out. <a href="../figures/irr-fig08-hea-pipeline.webp">View full size</a>.
+    <span class="credit"><a href="https://doi.org/10.2139/ssrn.7383499">Abdelghany et al., SSRN preprint (2026)</a>, Fig. 8, CC BY-NC-ND. Figure reproduced unchanged.</span></figcaption>
+  </figure>
 </section>
 <section id="contribution">
   <h2>My contribution</h2>
   <div class="shares">
-    <div><h3>What I did</h3><p>I co-authored the literature synthesis, bringing together irradiation science and the assessment of evidence for qualification.</p></div>
-    <div><h3>What the team did</h3><p>M. A. Abdelghany is first author. The review was written with M. A. Mahrous, M. Y. Hawary, I. Jasiuk and D. Qerimi, across UIUC and NC State.</p></div>
+    <div><h3>What I did</h3><p>I worked on the literature investigation, wrote parts of the original draft, and took part in review and editing. The experiments shown here were done by others, and the captions say by whom.</p></div>
+    <div><h3>What the team did</h3><p>M. A. Abdelghany and M. A. Mahrous contributed equally and carried much of the concept, methodology and analysis. M. Y. Hawary shared the investigation and drafting. I. Jasiuk and D. Qerimi supervised the work.</p></div>
   </div>
 </section>
 <section id="limits">
   <h2>What it does not claim</h2>
-  <p>This is a roadmap for qualification. It does not claim that any alloy it discusses is approved, or nearly approved, for nuclear service. It is a preprint and has not completed peer review.</p>
-</section>
-<section id="next">
-  <h2>What needs to happen next</h2>
-  <p>The review sets out experimental and computational priorities for closing the gaps, including machine-learned interatomic potentials that could connect atomic-scale defects to the behavior engineers measure.</p>
+  <p>This is a critical reading of other people’s measurements, and it generated no new experimental data. It does not claim that any alloy it discusses is approved, or nearly approved, for nuclear service. Its confidence ratings are the authors’ judgment. It is a preprint, submitted for publication, and has not completed peer review.</p>
 </section>
 <section id="sources">
-  <h2>Preprint and related news</h2>
+  <h2>Preprint and sources</h2>
   <ul class="sources">
-    <li><a href="https://doi.org/10.2139/ssrn.7383499">Irradiation Behavior and Qualification of Additively Manufactured Nuclear Structural Materials and Refractory High-Entropy Alloys</a><span>SSRN preprint (2026)</span></li>
+    <li><a href="https://doi.org/10.2139/ssrn.7383499">Irradiation Behavior and Qualification of Additively Manufactured Nuclear Structural Materials and Refractory High-Entropy Alloys</a><span>M. A. Abdelghany, M. A. Mahrous, M. Y. Hawary, Z. Ngan, I. Jasiuk and D. Qerimi. SSRN preprint 7383499 (2026), CC BY-NC-ND. doi.org/10.2139/ssrn.7383499</span></li>
+    <li><a href="https://doi.org/10.1016/j.jmrt.2024.11.060">Irradiation-induced microstrain and dislocation density in additively manufactured 316H stainless steel</a><span>M. Mahrous, M. A. Abdelghany, C. Bonney, H. Farag and I. Jasiuk. Journal of Materials Research and Technology 33, 8306–8320 (2024). Source of the hardness data</span></li>
+    <li><a href="https://doi.org/10.3390/nano12122014">Compositional effects of additively manufactured refractory high-entropy alloys under high-energy helium irradiation</a><span>E. J. Lang, K. Burns, Y. Wang, P. G. Kotula, A. B. Kustas, S. Rodriguez, A. Aitkaliyeva and K. Hattar. Nanomaterials 12, 2014 (2022). Source of the micrographs</span></li>
     <li><a href="https://ipi.illinois.edu/2026/11/16/physics-based-and-machine-learned-modeling-of-plasma-material-interactions-from-high-entropy-alloys-for-am-fusion-pfc-to-semiconductor-icp-etchers/">The first author’s thesis defense</a><span>Related Illinois Plasma Institute news, 16 November 2026. It is not an announcement of this preprint</span></li>
   </ul>
 </section>

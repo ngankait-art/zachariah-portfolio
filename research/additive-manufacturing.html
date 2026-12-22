@@ -84,7 +84,7 @@
     <div class="head-figure"><figure class="">
     <div class="plate "><img src="../figures/am-graphical-abstract.webp" width="1065" height="424" alt="Graphical abstract in three panels: five additive manufacturing processes, ten nuclear material classes, and a four-step staircase from printability through metallurgical viability and irradiation performance to nuclear qualification."></div>
     <figcaption>Graphical abstract of the review. The staircase on the right carries the argument: printing is the first of four steps. <a href="../figures/am-graphical-abstract.webp">View full size</a>.
-    <span class="credit">Mahrous et al., SSRN preprint (2026), <a href="https://doi.org/10.2139/ssrn.7095098">doi.org/10.2139/ssrn.7095098</a>.</span></figcaption>
+    <span class="credit"><a href="https://doi.org/10.2139/ssrn.7095098">Mahrous et al., SSRN preprint (2026)</a>, graphical abstract. Figure reproduced unchanged.</span></figcaption>
   </figure></div>
   </div>
 </header>
@@ -93,55 +93,122 @@
     <dl class="facts">
       <div><dt>Where</dt><dd>University of Illinois Urbana-Champaign and partner institutions</dd></div>
       <div><dt>With</dt><dd>Mahrous, Qerimi, Abdelghany, Jasiuk, Hawary and Matthews</dd></div>
-      <div><dt>My role</dt><dd>Co-author of the literature synthesis</dd></div>
+      <div><dt>My role</dt><dd>Co-author: investigation, drafting and editing</dd></div>
       <div><dt>Status</dt><dd>SSRN preprint, not peer reviewed</dd></div>
     </dl>
     <div class="story-body">
       <nav class="story-nav" aria-label="In this story">
         <ol>
         <li><a href="#gap">A shape is not a material</a></li>
-        <li><a href="#map">Five processes, ten materials</a></li>
-        <li><a href="#insight">Two kinds of readiness</a></li>
+        <li><a href="#processes">Five thermal histories</a></li>
+        <li><a href="#constraints">The material sets the rules</a></li>
+        <li><a href="#map">Reading the matrix</a></li>
+        <li><a href="#structure">Strength that heat can erase</a></li>
+        <li><a href="#evidence">What a license would ask for</a></li>
         <li><a href="#contribution">My contribution</a></li>
         <li><a href="#limits">What a review can claim</a></li>
-        <li><a href="#next">The next question</a></li>
         <li><a href="#sources">Preprint and coverage</a></li>
         </ol>
       </nav>
       <div class="prose">
 <section id="gap">
   <h2>The gap between a shape and a material</h2>
-  <p>Additive manufacturing can make shapes that conventional processes struggle to produce. A reactor needs something harder to demonstrate: a microstructure that comes out the same every time and behaves predictably under heat, stress, radiation and corrosion together.</p>
-  <p>A successful print answers the first question an engineer would ask. It does not answer the ones a regulator would.</p>
+  <p>Additive manufacturing can build internal cooling channels, lattices and graded joints that machining and casting struggle to produce. A reactor needs something harder to demonstrate: a microstructure that comes out the same every time and behaves predictably under heat, stress, radiation and corrosion together.</p>
+  <p>The review separates four questions that are easily blurred. Can the part be printed dense, free of cracks and to size? Does it have the intended phases, grains and defects? Does it hold up under irradiation? And is there a reproducible body of data that a regulator could accept? A successful print answers the first.</p>
+  <figure class="w-l">
+    <div class="plate light-plate"><img src="../figures/am-fig01-framework.webp" width="1668" height="640" alt="Flow diagram with five linked stages: process physics, microstructure, post-processing, nuclear response and qualification. Under each is a list, from energy source and cooling rate to swelling, embrittlement, feedstock traceability and neutron testing." loading="lazy"></div>
+    <figcaption>The chain the review follows. Each stage inherits what the one before it left behind. <a href="../figures/am-fig01-framework.webp">View full size</a>.
+    <span class="credit"><a href="https://doi.org/10.2139/ssrn.7095098">Mahrous et al., SSRN preprint (2026)</a>, Fig. 1. Figure reproduced unchanged.</span></figcaption>
+  </figure>
+</section>
+<section id="processes">
+  <h2>Five ways to build, five thermal histories</h2>
+  <p>What separates the processes is how they deliver energy, and how quickly that energy leaves. A laser melts a track of powder a fraction of a millimeter wide, and the metal freezes at up to several million kelvin per second. Conventional casting cools at about 1 to 100. Freezing that fast locks in fine structure and strength. It also locks in stress.</p>
+  <p>An electron beam works in vacuum on a powder bed already held at 700 to 1100 °C. The part cools more gently, so there is less stress and less cracking, at the price of a coarser structure.</p>
+  <figure class="w-m">
+    <div class="plate light-plate"><img src="../figures/am-fig02-powder-bed.webp" width="1122" height="1402" alt="Two-part schematic. Laser powder bed fusion has a melt pool 100 to 200 micrometers wide, columnar grains and cooling of ten to the five to ten to the six kelvin per second. Electron beam powder bed fusion has a bed preheated to 700 to 1100 degrees Celsius, a pool 200 to 400 micrometers wide and slower cooling." loading="lazy"></div>
+    <figcaption>The two powder bed processes side by side: the machine, the melt pool and the thermal history. The suitability notes describe conditions demonstrated so far, and they are not nuclear approvals. <a href="../figures/am-fig02-powder-bed.webp">View full size</a>.
+    <span class="credit"><a href="https://doi.org/10.2139/ssrn.7095098">Mahrous et al., SSRN preprint (2026)</a>, Fig. 2. Figure reproduced unchanged.</span></figcaption>
+  </figure>
+  <figure class="w-l">
+    <table class="evidence">
+      <thead><tr><th scope="col">Process</th><th scope="col">How it builds</th><th scope="col">What limits it</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Laser powder bed fusion</th><td>Melts powder in inert gas, freezing at 5 × 10<sup>5</sup> to 6 × 10<sup>6</sup> K/s</td><td>Residual stress, directional properties, cracking in refractory metals</td></tr>
+        <tr><th scope="row">Electron beam powder bed fusion</th><td>Melts preheated powder in vacuum, at 10<sup>3</sup> to 10<sup>5</sup> K/s</td><td>Coarser structure, and powders must conduct electricity</td></tr>
+        <tr><th scope="row">Directed energy deposition</th><td>Feeds powder or wire into a laser or arc, at 10<sup>3</sup> to 10<sup>5</sup> K/s</td><td>Lower resolution, and melting dissolves protective oxide particles</td></tr>
+        <tr><th scope="row">Binder jetting</th><td>Glues powder into shape, then sinters or infiltrates it</td><td>Shrinkage, and sintering aids that leave second phases behind</td></tr>
+        <tr><th scope="row">Cold spray</th><td>Fires solid particles fast enough to bond without melting</td><td>Ductile metals only, line of sight only, pressing needed afterward</td></tr>
+      </tbody>
+    </table>
+    <figcaption>The five process families, summarized from Table 1 and Section 2 of the review.</figcaption>
+  </figure>
+</section>
+<section id="constraints">
+  <h2>The material sets the rules</h2>
+  <p>It is tempting to treat a failed print as a matter of settings. Sometimes it is. The review’s main use of physics is to find the cases where it is not.</p>
+  <p><strong>Tungsten</strong> is brittle below roughly 200 to 400 °C. A simple estimate in the review puts the thermal stress of laser printing near 5 GPa, enough to make a flaw of about one micrometer grow into a crack. That figure is an upper bound, but it explains why preheating the whole bed with an electron beam helps, and why changing the scan pattern alone may not.</p>
+  <p><strong>Oxide-strengthened steels</strong> owe their radiation tolerance to particles one to five nanometers across. A melt pool dissolves them. What precipitates afterward is coarser and scarcer, and the review estimates that it offers only a few percent of the original particles’ capacity to absorb defects. Cold spray avoids the problem by never melting the powder.</p>
+  <p><strong>Silicon carbide</strong> does not melt in a useful way. It decomposes at about 2730 °C, so it is shaped with a binder and densified later. <strong>Zirconium alloys</strong>, the standard cladding for fuel, take up oxygen so readily when molten that no practical nuclear-grade route has yet been demonstrated.</p>
+  <figure class="w-l">
+    <div class="plate light-plate"><img src="../figures/am-fig04-route-selection.webp" width="1365" height="768" alt="Decision tree. Ductile metals with cracking risk lead to electron beam printing with preheat. Metals without it lead to laser or directed energy deposition. Alloys that depend on dispersed particles lead to cold spray. Ceramics that tolerate sintering lead to binder jetting. Every route ends at the same final gate of density, microstructure, inspection, irradiation data and code qualification." loading="lazy"></div>
+    <figcaption>Choosing a route by what the material will not tolerate. Every branch ends at the same gate. <a href="../figures/am-fig04-route-selection.webp">View full size</a>.
+    <span class="credit"><a href="https://doi.org/10.2139/ssrn.7095098">Mahrous et al., SSRN preprint (2026)</a>, Fig. 4. Figure reproduced unchanged.</span></figcaption>
+  </figure>
 </section>
 <section id="map">
-  <h2>Five processes, ten material classes</h2>
-  <p>The review sets five families of process against ten classes of nuclear material. The processes are laser and electron beam powder bed fusion, directed energy deposition, binder jetting and cold spray. The materials run from stainless steels and nickel alloys to tungsten, silicon carbide and refractory high-entropy alloys.</p>
-  <p>For each pairing it asks how melting, solidification, residual stress and phase stability shape the microstructure that emerges, and where a particular material resists a particular process.</p>
+  <h2>Reading the printability matrix</h2>
+  <p>Set side by side, the pairings make a map. Read it along the rows. No process is best everywhere, and several materials have only one route that suits them: electron beams for tungsten, binder jetting for silicon carbide, cold spray for oxide-strengthened steel. Stainless steel 316L and the nickel alloys 718 and 625 have the most mature options.</p>
+  <p>A dark circle is easy to overread. The matrix describes printing only, under conditions demonstrated so far. It says nothing about irradiation, and it is not a list of approved materials.</p>
+  <figure class="w-m">
+    <div class="plate light-plate"><img src="../figures/am-fig06-printability.webp" width="1448" height="1086" alt="Matrix of eleven material groups against five processes, marked near-term, conditional, research-limited or unsuitable. Laser powder bed is near-term for 316 stainless steels and for nickel alloys 718 and 625. Cold spray is near-term for oxide-strengthened steels, electron beam for tungsten, and binder jetting for silicon carbide. Most other cells are conditional, research-limited or unsuitable." loading="lazy"></div>
+    <figcaption>Printability by material and process, as assessed in the review. For zirconium, the review’s text and its Table 2 are stricter than this map and list no demonstrated nuclear-grade route. <a href="../figures/am-fig06-printability.webp">View full size</a>.
+    <span class="credit"><a href="https://doi.org/10.2139/ssrn.7095098">Mahrous et al., SSRN preprint (2026)</a>, Fig. 6. Figure reproduced unchanged.</span></figcaption>
+  </figure>
 </section>
-<section id="insight">
-  <h2>Two kinds of readiness</h2>
-  <p>Different materials meet different barriers. Some routes already work well as manufacturing, while the irradiation data that would support their use in a reactor remain sparse. Manufacturing maturity and confidence in reactor performance are separate questions, and progress on one can hide the lack of it on the other.</p>
+<section id="structure">
+  <h2>Strength that heat can erase</h2>
+  <p>In laser-printed 316L, each grain is divided into cells less than a micrometer across. Their walls are dense tangles of dislocations, slightly enriched in chromium and molybdenum. They help give the printed steel a yield strength of about 500 to 600 MPa, against 200 to 350 for conventional plate. They may also absorb some of the defects that radiation creates.</p>
+  <p>The same rapid cooling leaves tensile stress in the part, and tensile stress encourages cracking in reactor water. The usual remedy is heat, and the hotter treatments that relieve stress best also dissolve the cells.</p>
+  <figure class="w-l">
+    <table class="evidence">
+      <thead><tr><th scope="col">Heat treatment of printed 316L</th><th scope="col">Residual stress relieved</th><th scope="col">What happens to the cells</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">400 °C for 2 hours</th><td>24%</td><td>Stable</td></tr>
+        <tr><th scope="row">650 °C for 2 hours</th><td>65%</td><td>Near the range, 600 to 800 °C, where they begin to dissolve</td></tr>
+        <tr><th scope="row">1100 °C for 5 minutes</th><td>About 90%</td><td>Recrystallized, and largely erased</td></tr>
+      </tbody>
+    </table>
+    <figcaption>The trade-off in numbers. Stress relief was measured by Chao et al. and cell stability by Voisin et al., in separate studies, both as cited in Sections 3.1 and 4 of the review.</figcaption>
+  </figure>
+  <p>No single treatment is right for every component. The choice depends on the temperature, dose and stress the part will meet, and the review treats it as an open experimental question.</p>
+</section>
+<section id="evidence">
+  <h2>What a license would ask for</h2>
+  <p>The review ranks its evidence. Neutron irradiation in a test reactor, at realistic temperature and dose, counts for most. Ion beams are useful for screening and for understanding mechanisms. Simulations explain and suggest. Only the first can directly support a case for qualification, and for printed materials it is the scarcest.</p>
+  <p>There is a statistical problem as well. A safety case rests on the worst part that might come off the machine, and not on the average one. That is why powder chemistry, build records and inspection appear next to irradiation data in the figure below.</p>
+  <figure class="w-l">
+    <div class="plate light-plate"><img src="../figures/am-fig07-qualification.webp" width="1672" height="941" alt="Staircase of four steps: printability, metallurgical viability, irradiation performance and qualification. Inputs on the left are feedstock chemistry, particle size, build record, inspection and geometry. Bottlenecks on the right include limited neutron data. A pyramid ranks evidence from modeling at the base to neutron irradiation at the top." loading="lazy"></div>
+    <figcaption>From inputs to qualification. The pyramid at lower right ranks the kinds of evidence, with neutron irradiation strongest. <a href="../figures/am-fig07-qualification.webp">View full size</a>.
+    <span class="credit"><a href="https://doi.org/10.2139/ssrn.7095098">Mahrous et al., SSRN preprint (2026)</a>, Fig. 7. Figure reproduced unchanged.</span></figcaption>
+  </figure>
 </section>
 <section id="contribution">
   <h2>My contribution</h2>
   <div class="shares">
-    <div><h3>What I did</h3><p>I co-authored the literature synthesis, which connects manufacturing mechanisms with degradation and with the evidence needed to judge readiness for nuclear service.</p></div>
-    <div><h3>What the team did</h3><p>M. A. Mahrous is first author. The review was written with D. Qerimi, M. A. Abdelghany, I. Jasiuk, M. Y. Hawary and B. Matthews.</p></div>
+    <div><h3>What I did</h3><p>I worked on the literature investigation, wrote parts of the original draft, and took part in review and editing. The synthesis connects manufacturing mechanisms with degradation and with the evidence needed to judge readiness for nuclear service.</p></div>
+    <div><h3>What the team did</h3><p>M. A. Mahrous and M. A. Abdelghany contributed equally and carried much of the concept, methodology and analysis. M. Y. Hawary shared the investigation and drafting. D. Qerimi, B. Matthews and I. Jasiuk supervised the work.</p></div>
   </div>
 </section>
 <section id="limits">
   <h2>What a review can claim</h2>
-  <p>A review organizes evidence that others produced, and it inherits the gaps in that evidence. Where data are thin, the honest result is to say so. This one is a preprint and has not completed peer review.</p>
-</section>
-<section id="next">
-  <h2>The next question</h2>
+  <p>A review organizes evidence that others produced, and it inherits the gaps in that evidence. This one generated no new experimental data. It is a preprint and has not completed peer review.</p>
   <p>If irradiation data are the missing step, what data exist, and how far do they go? That question became <a href="irradiation-qualification.html">our companion review</a>.</p>
 </section>
 <section id="sources">
   <h2>Preprint and coverage</h2>
   <ul class="sources">
-    <li><a href="https://doi.org/10.2139/ssrn.7095098">Additive Manufacturing of Nuclear Structural Materials: Process Physics, Printability, and Microstructural Evolution</a><span>SSRN preprint (2026)</span></li>
+    <li><a href="https://doi.org/10.2139/ssrn.7095098">Additive Manufacturing of Nuclear Structural Materials: Process Physics, Printability, and Microstructural Evolution</a><span>M. A. Mahrous, D. Qerimi, M. A. Abdelghany, I. Jasiuk, Z. Ngan, M. Y. Hawary and B. Matthews. SSRN preprint 7095098 (2026). doi.org/10.2139/ssrn.7095098</span></li>
     <li><a href="https://ipi.illinois.edu/2026/09/02/printable-isnt-licensable-mapping-the-real-path-to-3d-printed-nuclear-reactor-parts/">Printable isn’t licensable: mapping the real path to 3D-printed nuclear reactor parts</a><span>Announcement, Illinois Plasma Institute, 2 September 2026</span></li>
   </ul>
 </section>
