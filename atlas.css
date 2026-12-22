@@ -82,7 +82,7 @@ button { cursor: pointer; }
 .site-header { --ink: #f3f4f5; --soft: #b4bec9; --link: var(--copper-300); --rule: #2a3646; position: sticky; top: calc(-1 * var(--tier)); z-index: 100; background: var(--navy-950); color: var(--ink); }
 .site-header:has(.masthead :focus-visible) { top: 0; }
 .masthead { height: var(--tier); display: flex; align-items: center; gap: 18px; }
-.wordmark { color: var(--ink); text-decoration: none; font-size: 1.5rem; font-weight: 400; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; padding-block: 8px; }
+.wordmark { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-size: 1.5rem; font-weight: 400; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; padding-block: 8px; }
 .descriptor { color: var(--soft); font-size: .95rem; padding-left: 18px; border-left: 1px solid var(--rule); line-height: 1.3; }
 .masthead .links { margin-left: auto; font-size: .95rem; gap: 6px 24px; flex-wrap: nowrap; }
 .masthead .links a { color: var(--ink); white-space: nowrap; }
@@ -431,3 +431,9 @@ figcaption .credit { display: block; margin-top: 4px; }
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
 @media print { .site-header, .film-bar, .film-notes, .story-nav, .onward, .explorer { display: none; } .story-body { display: block; } body { background: #fff; } }
+
+/* Personal mark: stellarator-inspired magnetic topology. */
+.brand-mark { display: block; flex: 0 0 auto; width: 34px; height: 34px; object-fit: contain; }
+.nav-name { gap: 7px; }
+.nav-name .brand-mark { width: 23px; height: 23px; }
+@media (max-width: 760px) { .wordmark { gap: 8px; } .wordmark .brand-mark { width: 29px; height: 29px; } }
