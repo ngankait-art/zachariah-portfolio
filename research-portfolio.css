@@ -148,3 +148,10 @@
 .chinese-name img{width:auto;height:clamp(88px,8vw,112px);max-width:unset}
 @media(max-width:720px){.chinese-name img{height:84px}}
 @media(max-width:420px){.chinese-name img{height:74px}}
+
+/* Seal signature: surname at right, two given-name glyphs stacked at left. */
+.profile-section .profile-name{gap:.23em .32em}
+.chinese-name img{height:clamp(66px,6vw,86px);width:auto;max-width:unset}
+[data-theme="dark"] .chinese-name img{filter:none}
+@media(max-width:720px){.chinese-name img{height:66px}}
+@media(max-width:420px){.chinese-name img{height:58px}}
