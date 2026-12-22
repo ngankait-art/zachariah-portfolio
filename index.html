@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="atlas.css?v=5">
+<link rel="stylesheet" href="atlas.css?v=6">
 <script>document.documentElement.classList.add('js')</script>
 <script src="atlas.js?v=4" defer></script>
 <script type="application/ld+json">
@@ -155,7 +155,10 @@
 
 <section class="chapter profile-chapter dark" id="about">
   <div class="wrap profile">
-    <picture><source srcset="zachariah-headshot.webp" type="image/webp"><img src="zachariah-headshot.png" width="800" height="800" alt="Portrait of Zachariah Ngan" loading="lazy" class="portrait"></picture>
+    <figure class="portrait">
+      <img src="photos/hong-kong-hilltop-640.webp" srcset="photos/hong-kong-hilltop-640.webp 640w, photos/hong-kong-hilltop-1104.webp 1104w" sizes="(max-width: 900px) min(88vw, 420px), 34vw" width="1104" height="1380" alt="Zachariah Ngan on a green hilltop with arms folded, the towers of Hong Kong and its harbor in haze below." loading="lazy">
+      <figcaption>Above Hong Kong</figcaption>
+    </figure>
     <div>
       <h2>Zachariah Ngan</h2>
       <p class="statement">My research connects computational plasma physics, nuclear materials and machine learning.</p>
@@ -423,16 +426,30 @@
         <p>BEng in Nuclear and Risk Engineering, 2022</p>
       </div>
     </div>
+    <div class="photo-pair">
+      <figure>
+        <img src="photos/victoria-harbour-800.webp" srcset="photos/victoria-harbour-800.webp 800w, photos/victoria-harbour-1600.webp 1600w" sizes="(max-width: 600px) 92vw, 58vw" width="1600" height="1200" alt="Zachariah Ngan in a face mask and backpack beside Victoria Harbour, with ferries on the water and the Hong Kong Island skyline behind." loading="lazy">
+        <figcaption>Victoria Harbour, Hong Kong, the city where I studied nuclear engineering.</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/with-colleague-420.webp" srcset="photos/with-colleague-420.webp 420w, photos/with-colleague-640.webp 640w" sizes="(max-width: 600px) 92vw, 35vw" width="640" height="800" alt="Zachariah Ngan, in a dark suit, standing beside a colleague in a green shirt. Both wear name badges, and a large satellite photograph of a coastline covers the wall behind them." loading="lazy">
+        <figcaption>With a colleague, left.</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
 <section class="chapter surface contact-chapter" id="contact">
-  <div class="wrap chapter-open" style="margin-bottom:0">
-    <h2>Let’s talk about the physics</h2>
+  <div class="wrap contact">
     <div>
+      <h2>Let’s talk about the physics</h2>
       <p class="lead">I’m interested in new research in computational plasma physics, fusion energy, materials and physics-informed machine learning, in universities and in industry.</p>
       <a class="mail" href="mailto:kaingan8@berkeley.edu">kaingan8@berkeley.edu</a>
     </div>
+    <figure>
+      <img src="photos/chalkboard-portrait-800.webp" srcset="photos/chalkboard-portrait-800.webp 800w, photos/chalkboard-portrait-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 52vw" width="1600" height="1200" alt="Zachariah Ngan in a dark suit and sunglasses, taking a photograph with a phone, in front of an illustrated chalkboard crowded with handwritten plasma, fusion and materials equations." loading="lazy">
+      <figcaption>A real photograph on an illustrated backdrop. The chalkboard was drawn by computer, with equations from my fields.</figcaption>
+    </figure>
   </div>
 </section>
 </main>

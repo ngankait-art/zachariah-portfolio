@@ -153,7 +153,8 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border: 0; bord
 .chapter { padding-block: var(--chapter); }
 .profile-chapter { background: linear-gradient(100deg, #101823 0%, #182230 70%, #202b3a 100%); }
 .profile { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(36px, 6vw, 104px); align-items: center; }
-.profile .portrait { width: 100%; max-width: 360px; aspect-ratio: 5 / 6; object-fit: cover; object-position: 58% 40%; }
+.profile .portrait { max-width: 460px; }
+.profile .portrait img, .photo-pair img, .contact img { display: block; width: 100%; height: auto; }
 .profile h2 { font-size: clamp(2.3rem, 4.8vw, 4.3rem); }
 .profile .statement { font-size: clamp(1.35rem, 2.05vw, 1.85rem); line-height: 1.35; font-weight: 300; letter-spacing: -.01em; margin-top: 28px; max-width: 25em; }
 .profile .lead { font-size: 1.12rem; line-height: 1.6; margin-top: 20px; max-width: 38em; }
@@ -215,6 +216,11 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border: 0; bord
 .places .mark img { max-height: 100%; width: auto; max-width: 180px; }
 .places p { color: var(--soft); margin-top: 8px; max-width: 24em; }
 
+/* 4:3 beside 4:5, so both photographs share one height */
+.photo-pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); gap: 32px 24px; margin-top: clamp(56px, 6.5vw, 100px); }
+
+.contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 44px clamp(36px, 5vw, 80px); align-items: center; }
+.contact .lead { margin-top: 24px; }
 .contact-chapter { --bg: var(--copper-800); --ink: #fff; --soft: #fbe5d9; --link: #fff; background: linear-gradient(105deg, #7d3310, #96400f 100%); }
 .contact-chapter .mail { display: inline-block; margin-top: 28px; font-size: clamp(1.3rem, 2.6vw, 2.2rem); font-weight: 300; letter-spacing: -.01em; }
 
@@ -392,7 +398,8 @@ figcaption .credit { display: block; margin-top: 4px; }
   .film-bar #film-full { grid-column: 1 / -1; justify-self: start; order: 5; }
   .film-step { order: 4; }
   .film-notes ol { columns: 1; }
-  .profile .portrait { max-width: 260px; }
+  .profile .portrait { max-width: 420px; }
+  .contact { grid-template-columns: minmax(0, 1fr); }
   .feature.wide-right > figure { order: 2; }
   .pair.with-figures { row-gap: 56px; }
   .pair.with-figures > * { grid-row: auto; grid-template-rows: none; }
@@ -417,6 +424,8 @@ figcaption .credit { display: block; margin-top: 4px; }
   .footer-grid > :first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {
+  .photo-pair { grid-template-columns: minmax(0, 1fr); }
+  .contact img { aspect-ratio: 1; object-fit: cover; object-position: 48% 50%; }
   .film-notes ol { padding-bottom: 28px; }
   .entry { grid-template-columns: minmax(0, 1fr); }
   .spacer { display: none; }
