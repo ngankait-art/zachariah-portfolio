@@ -142,3 +142,9 @@
  .opening-film .film-details h2{font-size:19px}
  .profile-section .profile-name{font-size:43px}
 }
+
+/* Traditional top-to-bottom Chinese name inscription. */
+.profile-section .profile-name{gap:.18em .38em;align-items:center}
+.chinese-name img{width:auto;height:clamp(88px,8vw,112px);max-width:unset}
+@media(max-width:720px){.chinese-name img{height:84px}}
+@media(max-width:420px){.chinese-name img{height:74px}}
