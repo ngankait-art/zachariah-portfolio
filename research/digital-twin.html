@@ -16,9 +16,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="../atlas.css?v=6">
+<link rel="stylesheet" href="../atlas.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
-<script src="../atlas.js?v=4" defer></script>
+<script src="../atlas.js?v=5" defer></script>
 </head>
 <body class="story-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -100,6 +100,7 @@
     <div class="story-body">
       <nav class="story-nav" aria-label="In this story">
         <ol>
+        <li><a href="#film">The film</a></li>
         <li><a href="#black-box">The reactor as a black box</a></li>
         <li><a href="#bridge">Joining chemistry and transport</a></li>
         <li><a href="#evidence">Checked against measurement</a></li>
@@ -110,6 +111,39 @@
         </ol>
       </nav>
       <div class="prose">
+<section id="film">
+  <h2>The whole story in 13 minutes</h2>
+  <figure class="w-l">
+      <video id="reactor-film" controls playsinline preload="none" width="1920" height="1080" poster="../recipe-to-wafer-poster.jpg" aria-label="From a recipe to a wafer, a narrated film of 13 and a half minutes about our plasma reactor model. English captions are available.">
+        <source src="../recipe-to-wafer.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" src="../recipe-to-wafer.vtt">
+        <a href="../recipe-to-wafer.mp4">Download the film</a>
+      </video>
+    <figcaption><cite>From a recipe to a wafer</cite>, narrated by me. Scenes marked “schematic” are illustrations, not solver output.
+    <span class="credit">Model and data: <a href="https://doi.org/10.1088/1361-6463/ae9f67">Abdelghany, Ngan and Qerimi, J. Phys. D 59, 375103 (2026)</a>. Fluorine measurements: J.&nbsp;J.&nbsp;H.&nbsp;Mettler, PhD dissertation, University of Illinois Urbana-Champaign (2025).</span></figcaption>
+    <details class="film-chapters">
+      <summary>Chapters</summary>
+      <ol>
+        <li><button type="button" data-t="0" aria-label="Play from 0:00">0:00</button><span>The two trenches: one recipe, two depths.</span></li>
+        <li><button type="button" data-t="41.2" aria-label="Play from 0:41">0:41</button><span>From a recipe to a physical problem, in sixteen modules.</span></li>
+        <li><button type="button" data-t="80.4" aria-label="Play from 1:20">1:20</button><span>Where the power goes: into the coil, and into the plasma.</span></li>
+        <li><button type="button" data-t="118" aria-label="Play from 1:58">1:58</button><span>Across the gap: a changing current drives a field inside the chamber.</span></li>
+        <li><button type="button" data-t="176.8" aria-label="Play from 2:56">2:56</button><span>One electron, and how collisions let it keep energy.</span></li>
+        <li><button type="button" data-t="229" aria-label="Play from 3:49">3:49</button><span>The crowd: two populations with the same average energy.</span></li>
+        <li><button type="button" data-t="268.8" aria-label="Play from 4:28">4:28</button><span>From collisions to a reaction rate.</span></li>
+        <li><button type="button" data-t="327.8" aria-label="Play from 5:27">5:27</button><span>Stepping back to fluid transport and energy.</span></li>
+        <li><button type="button" data-t="371.6" aria-label="Play from 6:11">6:11</button><span>The fall: ions cross the sheath.</span></li>
+        <li><button type="button" data-t="417.4" aria-label="Play from 6:57">6:57</button><span>The hit: ions and fluorine at the silicon surface.</span></li>
+        <li><button type="button" data-t="458.4" aria-label="Play from 7:38">7:38</button><span>Chemistry: a balance for every species.</span></li>
+        <li><button type="button" data-t="503.4" aria-label="Play from 8:23">8:23</button><span>The hybrid model: full chemistry joined to two-dimensional transport.</span></li>
+        <li><button type="button" data-t="592.2" aria-label="Play from 9:52">9:52</button><span>A model meets a measurement, and where it misses.</span></li>
+        <li><button type="button" data-t="655.4" aria-label="Play from 10:55">10:55</button><span>From fluorine to a trench, the part still to be validated.</span></li>
+        <li><button type="button" data-t="690.8" aria-label="Play from 11:30">11:30</button><span>Hundreds of recipes: a trained network for speed.</span></li>
+        <li><button type="button" data-t="753" aria-label="Play from 12:33">12:33</button><span>Return to the wafer, and the ongoing kinetic work.</span></li>
+      </ol>
+    </details>
+  </figure>
+</section>
 <section id="black-box">
   <h2>The problem with treating a reactor as a black box</h2>
   <p>Plasma etching carves the fine structures on a silicon wafer. The chemistry that does the carving depends on a chain of events: how energy reaches the electrons, how those electrons break molecules into reactive species, and how the species travel down to the wafer.</p>
@@ -153,6 +187,7 @@
   <ul class="sources">
     <li><a href="https://doi.org/10.1088/1361-6463/ae9f67">A self-consistent hybrid global–2D model for SF<sub>6</sub>/Ar inductively coupled plasma etchers with neural-network surrogate acceleration</a><span>Journal article. J. Phys. D: Applied Physics 59, 375103 (2026)</span></li>
     <li><a href="https://doi.org/10.5281/zenodo.22116275">Open code and model data</a><span>Zenodo archive</span></li>
+    <li><a href="#film">From a recipe to a wafer</a><span>Narrated film, 13 minutes, 2026</span></li>
     <li><a href="https://ipi.illinois.edu/2026/08/31/new-article-from-ipi/">New article from IPI</a><span>Announcement, Illinois Plasma Institute, 31 August 2026</span></li>
   </ul>
 </section>

@@ -16,9 +16,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="atlas.css?v=6">
+<link rel="stylesheet" href="atlas.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
-<script src="atlas.js?v=4" defer></script>
+<script src="atlas.js?v=5" defer></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -111,7 +111,7 @@
       <h1>Making the physics of <em>extreme environments</em> understandable.</h1>
       <div>
         <p>I do a lot of simulation work, and I love making visualizations that help make complicated physics a little easier to understand.</p>
-        <ul class="links"><li><a href="research/index.html">Explore the research</a></li><li><a id="film-whole" href="#film">Watch the animation</a></li></ul>
+        <ul class="links"><li><a href="research/index.html">Explore the research</a></li><li><a id="film-whole" href="#film">Watch the animation</a></li><li><a href="#recipe-to-wafer">Watch the reactor film</a></li></ul>
       </div>
     </div>
     <div class="film" id="film">
@@ -168,6 +168,27 @@
   </div>
 </section>
 
+<section class="chapter cinema dark" id="recipe-to-wafer" aria-labelledby="recipe-title">
+  <div class="wrap">
+    <div class="chapter-open">
+      <h2 id="recipe-title">From a recipe to a wafer</h2>
+      <div>
+        <p class="lead">Why can the same recipe etch the center of a wafer differently from its edge? This film, which I narrate, follows the question from the coil to single electrons and back to the wafer. 13 minutes.</p>
+        <ul class="links"><li><a href="research/digital-twin.html#film">Chapters and the research behind it</a></li></ul>
+      </div>
+    </div>
+    <figure>
+      <video id="reactor-film" controls playsinline preload="none" width="1920" height="1080" poster="recipe-to-wafer-poster.jpg" aria-label="From a recipe to a wafer, a narrated film of 13 and a half minutes about our plasma reactor model. English captions are available.">
+        <source src="recipe-to-wafer.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" src="recipe-to-wafer.vtt">
+        <a href="recipe-to-wafer.mp4">Download the film</a>
+      </video>
+      <figcaption>Scenes marked “schematic” in the film are illustrations, not solver output.
+      <span class="credit">Model and data: <a href="https://doi.org/10.1088/1361-6463/ae9f67">Abdelghany, Ngan and Qerimi, J. Phys. D 59, 375103 (2026)</a>. Fluorine measurements: J.&nbsp;J.&nbsp;H.&nbsp;Mettler, PhD dissertation, University of Illinois Urbana-Champaign (2025).</span></figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="chapter surface" id="research">
   <div class="wrap">
     <div class="chapter-open">
@@ -188,7 +209,7 @@
         <h3><a href="research/digital-twin.html">Plasma digital twins</a></h3>
         <p class="question">Silicon chips are etched in plasmas that are hard to see into.</p>
         <p>Our model solves the reaction chemistry and the two-dimensional transport together, so that neither has to assume the other’s answer. Its predictions were compared with measured fluorine at the wafer.</p>
-        <ul class="links"><li><a href="research/digital-twin.html">How the reactor model works</a></li><li><a href="https://doi.org/10.1088/1361-6463/ae9f67">Journal article</a></li></ul>
+        <ul class="links"><li><a href="research/digital-twin.html">How the reactor model works</a></li><li><a href="#recipe-to-wafer">Watch the film</a></li><li><a href="https://doi.org/10.1088/1361-6463/ae9f67">Journal article</a></li></ul>
       </div>
     </article>
 

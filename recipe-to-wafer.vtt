@@ -1,0 +1,643 @@
+WEBVTT
+
+00:01.400 --> 00:03.880
+Here are two identical patterns on a silicon wafer,
+
+00:04.490 --> 00:06.710
+one near its center and the other near its edge.
+
+00:07.410 --> 00:12.090
+We use the same plasma etcher, gas mixture, power, and process time.
+
+00:12.990 --> 00:15.150
+Yet one trench could become deeper than the other.
+
+00:17.050 --> 00:19.300
+Nowhere in our recipe did we ask the machine
+
+00:19.300 --> 00:21.070
+to distinguish the center from the edge.
+
+00:21.650 --> 00:23.280
+So where does that difference come from?
+
+00:25.280 --> 00:28.700
+What happens between the numbers we enter and the individual atoms
+
+00:28.700 --> 00:29.780
+that leave the silicon?
+
+00:30.680 --> 00:33.560
+That is the question behind our Digital Twin Plasma Model
+
+00:33.720 --> 00:35.420
+at the Illinois Plasma Institute.
+
+00:43.100 --> 00:48.320
+An engineer can adjust source power, wafer bias, pressure, gas flow and mixture.
+
+00:49.320 --> 00:53.320
+But the machine does not translate those settings directly into trench depths.
+
+00:54.020 --> 00:57.720
+Instead, each setting changes a collection of physical processes,
+
+00:58.160 --> 00:59.680
+which in turn change one another.
+
+01:00.680 --> 01:04.110
+Our project divides the problem into sixteen connected modules,
+
+01:04.570 --> 01:08.660
+from electromagnetic fields and particle motion to chemistry and the surface.
+
+01:09.560 --> 01:14.720
+The goal is a virtual reactor connecting them. Not all of them have been integrated.
+
+01:15.720 --> 01:18.730
+To see how they fit together, begin at the coil.
+
+01:21.100 --> 01:24.370
+A radio-frequency generator drives a coil around the source.
+
+01:24.840 --> 01:26.580
+Its current reverses rapidly.
+
+01:27.200 --> 01:29.830
+A matching network helps transfer power to the load.
+
+01:30.730 --> 01:34.250
+Some power heats the coil; some is absorbed by the plasma.
+
+01:35.250 --> 01:38.000
+These are not generally fixed proportions.
+
+01:38.750 --> 01:41.560
+The plasma changes the electrical load seen by the circuit.
+
+01:42.460 --> 01:43.970
+In the published reference case,
+
+01:44.490 --> 01:46.570
+around ninety-four percent of the power delivered
+
+01:46.570 --> 01:49.340
+to the coil-plasma system was absorbed by the plasma.
+
+01:50.640 --> 01:52.780
+But the interesting part is that the coil doesn't need
+
+01:52.780 --> 01:56.480
+to touch an electron inside the chamber to make that electron move.
+
+01:58.667 --> 02:00.687
+Imagine a circular loop inside the chamber.
+
+02:01.297 --> 02:05.787
+Magnetic flux measures how much magnetic field passes through its enclosed area.
+
+02:06.787 --> 02:09.417
+As the current changes, that flux changes too.
+
+02:10.037 --> 02:11.257
+And rather remarkably,
+
+02:11.727 --> 02:15.017
+a changing magnetic flux creates a circulating electric field.
+
+02:15.767 --> 02:16.747
+That is Faraday's law.
+
+02:18.047 --> 02:20.617
+The integral on the left measures the circulation
+
+02:20.617 --> 02:22.607
+of the electric field along our loop.
+
+02:23.507 --> 02:27.097
+On the right is the negative rate of change of magnetic flux through it.
+
+02:29.367 --> 02:31.607
+If we shrink the loop to a very small region,
+
+02:31.987 --> 02:34.267
+the same statement becomes a local equation:
+
+02:34.767 --> 02:38.257
+the curl of the electric field is related to the change in the magnetic field.
+
+02:39.757 --> 02:43.377
+We can divide space into a grid and calculate the spatial fields.
+
+02:44.277 --> 02:45.487
+In the reference solve,
+
+02:45.867 --> 02:49.067
+much of the absorbed power is concentrated near the source wall.
+
+02:50.467 --> 02:51.467
+Now we have a field.
+
+02:52.177 --> 02:55.747
+What actually happens to an electron when we put it inside that field?
+
+02:57.433 --> 03:01.743
+Follow one electron. When the field reverses, so does its force.
+
+03:02.643 --> 03:04.923
+In an ideal uniform sinusoidal field,
+
+03:05.393 --> 03:08.783
+energy gained during part of a cycle can be returned during another.
+
+03:09.683 --> 03:12.843
+Instantaneous acceleration does not explain net heating.
+
+03:13.843 --> 03:17.713
+Now introduce a collision. It interrupts that oscillation,
+
+03:18.203 --> 03:21.613
+so the work done by the field need not cancel over a cycle.
+
+03:22.513 --> 03:26.603
+Across a population, this can transfer energy to electrons.
+
+03:27.603 --> 03:29.743
+There is also an important spatial effect.
+
+03:30.493 --> 03:34.783
+If an electron passes through a thin region of strong field before it reverses,
+
+03:35.423 --> 03:38.703
+the electron can exchange energy with the field in a different way.
+
+03:39.603 --> 03:43.893
+Under suitable conditions even collisionless interactions contribute to heating.
+
+03:44.793 --> 03:47.813
+We need more than a description of the average electron.
+
+03:49.667 --> 03:53.677
+Sort a large electron population by energy. A histogram emerges,
+
+03:54.067 --> 03:58.637
+with many electrons at low energies and perhaps relatively few at high energies.
+
+03:59.637 --> 04:02.677
+Consider two populations with exactly the same mean energy.
+
+04:03.577 --> 04:06.167
+One could have a small number of very energetic electrons
+
+04:06.167 --> 04:07.797
+while the other has almost none.
+
+04:08.697 --> 04:12.757
+Even though they have the same average, they need not behave like the same plasma.
+
+04:13.757 --> 04:16.517
+An electron at one energy may scatter from a molecule.
+
+04:17.267 --> 04:21.127
+At another energy it might remove an electron, split the molecule apart,
+
+04:21.657 --> 04:22.747
+or be captured by it.
+
+04:23.747 --> 04:27.697
+What matters is how their energies overlap each reaction's probability.
+
+04:29.433 --> 04:33.833
+Suppose that the reaction we care about is the dissociation of sulfur hexafluoride,
+
+04:34.353 --> 04:35.063
+SF₆.
+
+04:35.963 --> 04:40.003
+At each energy, a cross section quantifies the effective likelihood of
+
+04:40.003 --> 04:41.653
+that particular type of collision.
+
+04:42.653 --> 04:43.993
+In a small energy interval,
+
+04:43.993 --> 04:47.213
+the distribution tells us the fraction of electrons there.
+
+04:48.113 --> 04:51.133
+Their speed determines how rapidly they encounter targets.
+
+04:51.883 --> 04:54.373
+The cross section accounts for the particular reaction.
+
+04:55.373 --> 04:57.073
+Multiply those three quantities
+
+04:57.233 --> 05:00.243
+and add up the contributions across the entire energy range.
+
+05:01.143 --> 05:04.313
+The resulting integral gives us a reaction rate coefficient.
+
+05:05.513 --> 05:09.503
+Notice what happens if we alter the high-energy tail of the distribution,
+
+05:10.253 --> 05:12.883
+even while leaving its mean approximately unchanged.
+
+05:13.783 --> 05:16.143
+If that tail overlaps strongly with the cross section,
+
+05:16.553 --> 05:18.193
+the rate can change considerably.
+
+05:19.193 --> 05:21.933
+Multiply the coefficient by electron and target densities,
+
+05:22.393 --> 05:26.233
+and we obtain a volumetric reaction rate for the chemistry model.
+
+05:28.433 --> 05:30.383
+Picture a tiny box inside the reactor.
+
+05:30.983 --> 05:35.103
+The number of particles in it can change through creation, destruction,
+
+05:35.523 --> 05:37.193
+or flow across its boundaries.
+
+05:38.193 --> 05:42.283
+Count these contributions in every box and we have a spatial species balance.
+
+05:43.183 --> 05:46.123
+The divergence is the net outward flux per unit volume.
+
+05:46.873 --> 05:50.463
+A box empties if it loses particles faster than reactions
+
+05:50.463 --> 05:51.983
+and inward flow replace them.
+
+05:52.983 --> 05:54.703
+We can also write an energy balance.
+
+05:54.703 --> 05:59.373
+The electrons receive power from the fields and lose energy through collisions
+
+05:59.373 --> 06:00.223
+and transport.
+
+06:01.223 --> 06:05.063
+And this sets up a feedback loop: the fields influence the plasma,
+
+06:05.703 --> 06:09.533
+but the population of electrons also influences how the plasma responds
+
+06:09.533 --> 06:10.483
+to those fields.
+
+06:12.700 --> 06:16.250
+Near the wafer, light electrons reach surfaces more readily than ions.
+
+06:17.150 --> 06:18.940
+Near a negatively biased surface,
+
+06:19.320 --> 06:22.300
+electrons become depleted and the potential changes rapidly.
+
+06:23.150 --> 06:24.690
+We call this region the sheath.
+
+06:25.690 --> 06:29.200
+A positive ion entering that region is accelerated toward the wafer.
+
+06:30.100 --> 06:33.230
+For a singly charged ion crossing a potential drop of one volt,
+
+06:33.800 --> 06:38.660
+the electrostatic energy gain is one electronvolt, in the ideal collisionless,
+
+06:38.660 --> 06:39.490
+static limit.
+
+06:40.490 --> 06:44.750
+The source power primarily influences the plasma density and the supply of ions.
+
+06:45.500 --> 06:48.770
+The wafer bias primarily influences their impact energy.
+
+06:49.670 --> 06:51.890
+These controls are not perfectly independent,
+
+06:52.640 --> 06:56.380
+but the distinction is important when we try to etch narrow features.
+
+06:57.967 --> 07:02.937
+An ion strikes the wafer, transfers momentum and may displace or remove an atom.
+
+07:03.837 --> 07:08.497
+Over many impacts, the surface evolves. Chemical reactions change it too.
+
+07:09.497 --> 07:11.187
+In a fluorine-based silicon etch,
+
+07:11.797 --> 07:13.397
+fluorine can react with silicon
+
+07:13.557 --> 07:16.777
+to form volatile products such as silicon tetrafluoride.
+
+07:17.677 --> 07:21.627
+Directional ion bombardment can assist removal at the bottoms of features.
+
+07:22.627 --> 07:26.967
+So the etch depends partly on how much reactive material reaches the surface,
+
+07:27.527 --> 07:30.007
+and partly on how ions interact with it.
+
+07:30.887 --> 07:34.027
+But where did all that fluorine come from? For that,
+
+07:34.427 --> 07:37.207
+we need to follow the chemistry back into the plasma.
+
+07:39.833 --> 07:44.623
+Here is one example: an electron collides with SF₆ and releases a fluorine atom.
+
+07:45.073 --> 07:49.683
+That fluorine atom might travel toward the wafer, react with another species,
+
+07:50.043 --> 07:51.703
+or be lost at a chamber wall.
+
+07:52.703 --> 07:57.573
+For every species, write a balance: reactions producing it contribute positively,
+
+07:58.113 --> 08:01.813
+those consuming it negatively. Add transport and wall losses.
+
+08:02.413 --> 08:04.403
+Because species take part in multiple reactions,
+
+08:04.763 --> 08:07.223
+changing one reaction can alter the entire network.
+
+08:08.223 --> 08:10.623
+This is the thirteenth module in our roadmap,
+
+08:11.223 --> 08:13.893
+and it is where much of our published work is concentrated.
+
+08:14.793 --> 08:17.613
+The difficulty is not merely writing down these equations.
+
+08:18.023 --> 08:22.203
+It is solving them in a way that preserves the information we actually need.
+
+08:23.900 --> 08:25.660
+Imagine two possible approaches.
+
+08:26.360 --> 08:29.430
+The first solves the complete reaction network in every cell.
+
+08:30.180 --> 08:33.940
+It preserves spatial information at a substantial computational cost.
+
+08:34.940 --> 08:39.540
+At the other extreme, a zero-dimensional or global model averages over the reactor.
+
+08:40.220 --> 08:43.470
+It efficiently describes global chemistry but cannot directly tell us
+
+08:43.630 --> 08:46.910
+whether the fluorine density differs between the wafer center and edge.
+
+08:47.910 --> 08:50.450
+That is precisely the information we set out to find.
+
+08:52.067 --> 08:55.217
+The approach our team took was to combine the two descriptions.
+
+08:56.117 --> 08:59.357
+Keep the full reaction network in a volume-averaged model,
+
+09:00.107 --> 09:01.677
+while using a two-dimensional,
+
+09:01.677 --> 09:04.767
+axisymmetric description for the fields and spatial transport.
+
+09:05.767 --> 09:07.457
+The two parts are not independent.
+
+09:08.357 --> 09:12.497
+The circuit and spatial calculation send back the fraction of RF power absorbed
+
+09:12.497 --> 09:13.207
+by the plasma.
+
+09:14.107 --> 09:18.167
+The global chemistry returns the negative-ion-to-electron ratio and the density
+
+09:18.167 --> 09:20.097
+of long-lived excited argon atoms.
+
+09:21.297 --> 09:25.647
+Each solve informs the next, until the coupled solution is consistent.
+
+09:27.047 --> 09:29.037
+We retain the spatial variation that matters
+
+09:29.197 --> 09:31.657
+while approximating the complete chemistry globally.
+
+09:32.657 --> 09:35.687
+Our team developed and tested that approach together.
+
+09:36.437 --> 09:37.957
+In a representative coupled run,
+
+09:38.527 --> 09:42.927
+the calculation took about 157 seconds on a single CPU core.
+
+09:43.827 --> 09:47.467
+That is not a measured speedup against a full spatial chemistry network;
+
+09:47.957 --> 09:50.477
+it is the runtime of this reference calculation.
+
+09:52.700 --> 09:57.010
+Of course, even a numerically consistent calculation can be wrong about reality.
+
+09:57.910 --> 10:02.180
+To find out, we compared predictions of atomic fluorine near the wafer
+
+10:02.340 --> 10:04.080
+with spatially resolved measurements.
+
+10:05.080 --> 10:07.130
+Trace a line from center to edge.
+
+10:08.030 --> 10:10.360
+Divide each profile by its own center value
+
+10:10.360 --> 10:13.560
+to compare radial variation independently of absolute scale.
+
+10:14.560 --> 10:18.460
+The calculation predicts a drop of roughly fifty-five to sixty percent,
+
+10:18.820 --> 10:22.630
+while the measurements fall by roughly sixty-seven to seventy-five percent.
+
+10:23.530 --> 10:25.680
+So the model captures the direction of the change,
+
+10:26.090 --> 10:28.670
+but the measured profile declines more strongly.
+
+10:29.670 --> 10:32.100
+Normalizing has hidden another important question:
+
+10:32.710 --> 10:35.550
+how much fluorine was at the center in the first place?
+
+10:36.450 --> 10:39.430
+The calibrated mixture agreed within about twenty percent,
+
+10:39.890 --> 10:44.130
+but for a mixture held out of calibration the prediction was roughly one and a half
+
+10:44.130 --> 10:45.650
+to two times the measurement.
+
+10:46.650 --> 10:49.870
+That difference constrains which approximations we should improve.
+
+10:50.770 --> 10:53.930
+A useful model also reveals the limits of its own description.
+
+10:55.900 --> 10:58.360
+We have not yet answered the opening question completely.
+
+10:59.260 --> 11:03.810
+The quantity we have predicted is fluorine density, not the final depth of a trench.
+
+11:04.810 --> 11:08.060
+To connect them, we need species and ion fluxes,
+
+11:08.810 --> 11:11.760
+surface reactions and the resulting material evolution.
+
+11:12.760 --> 11:15.980
+The etch-profile module is intended to connect these processes,
+
+11:15.980 --> 11:19.300
+explaining how the same recipe can produce different outcomes
+
+11:19.300 --> 11:20.530
+at different locations.
+
+11:21.530 --> 11:24.410
+Our published work establishes one part of this chain.
+
+11:25.160 --> 11:29.470
+A quantitatively validated prediction of the final feature is a subsequent goal.
+
+11:31.300 --> 11:32.770
+Now there is a second problem.
+
+11:33.500 --> 11:36.300
+Suppose we want to explore not one recipe but hundreds.
+
+11:37.300 --> 11:41.280
+Our team generated two hundred and twenty simulated recipes for a neural network,
+
+11:41.960 --> 11:45.140
+with thirty-three complete recipes held back for validation.
+
+11:45.730 --> 11:49.490
+It learns how operating conditions and location relate to calculated fluorine
+
+11:49.490 --> 11:50.900
+and SF₆ densities.
+
+11:52.467 --> 11:55.597
+Instead of performing that chemistry and transport calculation every time,
+
+11:56.057 --> 11:59.177
+we can ask the trained network to produce approximate maps.
+
+12:00.077 --> 12:02.767
+For a representative recipe on NCSA Delta,
+
+12:03.517 --> 12:06.847
+both maps were predicted in about seven milliseconds on a GPU,
+
+12:07.157 --> 12:10.707
+compared with about twelve seconds for the standalone CPU chemistry
+
+12:10.707 --> 12:11.847
+and transport calculation.
+
+12:12.847 --> 12:14.447
+For that specific comparison,
+
+12:15.107 --> 12:18.007
+the speedup was around seventeen hundred and fifty times.
+
+12:18.627 --> 12:22.067
+It does not mean the entire digital twin runs seventeen hundred
+
+12:22.067 --> 12:23.377
+and fifty times faster.
+
+12:24.377 --> 12:28.447
+We must test the network against the solver, and the solver against measurements.
+
+12:29.147 --> 12:31.397
+Neither comparison substitutes for the other.
+
+12:33.467 --> 12:37.347
+The goal is a virtual experiment: screen possible recipes,
+
+12:37.687 --> 12:39.767
+study promising ones with physics,
+
+12:40.517 --> 12:42.967
+and bring the best questions back to the real machine.
+
+12:43.967 --> 12:46.537
+My ongoing work takes us back to the electrons.
+
+12:47.437 --> 12:50.527
+I have been developing a particle-based electron kinetics workflow,
+
+12:51.067 --> 12:53.397
+including collision and attachment processes,
+
+12:53.917 --> 12:58.037
+to explore effects that are difficult to resolve using averaged descriptions alone.
+
+12:58.937 --> 13:00.767
+The next step is to establish how
+
+13:00.767 --> 13:04.027
+that additional kinetic information improves the coupled model.
+
+13:05.667 --> 13:08.637
+We are connecting individual collisions to a macroscopic reactor,
+
+13:09.007 --> 13:11.317
+and eventually to a microscopic feature.
+
+13:12.217 --> 13:13.787
+Return to those two trenches.
+
+13:14.587 --> 13:16.337
+The ambition isn't just to simulate them.
+
+13:16.887 --> 13:20.947
+It is to explain why they differ and understand what changes might make them agree.

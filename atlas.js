@@ -41,6 +41,15 @@
     mark();
   }
 
+  /* Reactor film: play from a chapter */
+  const reactorFilm = $('#reactor-film');
+  $$('.film-chapters button').forEach(b => b.addEventListener('click', () => {
+    const go = () => { reactorFilm.currentTime = +b.dataset.t; };
+    if (reactorFilm.readyState) go(); else reactorFilm.addEventListener('loadedmetadata', go, { once: true });
+    reactorFilm.play().catch(() => {});
+    reactorFilm.scrollIntoView({ block: 'nearest', behavior: stillness.matches ? 'auto' : 'smooth' });
+  }));
+
   const opening = $('.opening');
   if (opening) film(opening);
   const canvas = $('canvas#plasma');

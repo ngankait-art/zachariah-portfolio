@@ -142,6 +142,16 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border: 0; bord
 .is-pinned .film-bar { position: absolute; margin: 0; padding: 6px 4px 0; }
 
 .film-notes { background: #000; }
+
+/* The reactor film, on the home page and in its story */
+.cinema { --bg: #05080c; background: var(--bg); }
+.cinema .chapter-open { margin-bottom: clamp(32px, 4vw, 56px); }
+#reactor-film { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
+.film-chapters { margin-top: 18px; border-block: 1px solid var(--rule); }
+.film-chapters summary { padding: 14px 0; cursor: pointer; }
+.film-chapters ol { list-style: none; padding: 0 0 22px; columns: 2; column-gap: 48px; font-size: 1rem; line-height: 1.45; }
+.film-chapters li { break-inside: avoid; display: grid; grid-template-columns: 3.2em 1fr; gap: 12px; padding: 7px 0; color: var(--soft); }
+.film-chapters li button { background: none; border: 0; padding: 0; height: 1.45em; text-align: left; font: inherit; color: var(--link); text-decoration: underline; text-underline-offset: .24em; font-variant-numeric: tabular-nums; cursor: pointer; }
 .film-notes details { border-top: 1px solid var(--rule); }
 .film-notes summary { padding: 20px 0; cursor: pointer; color: #d9dde2; }
 .film-notes summary:hover { color: #fff; }
@@ -397,7 +407,7 @@ figcaption .credit { display: block; margin-top: 4px; }
   .film-bar { grid-template-columns: auto 1fr auto; padding: 6px var(--gutter) 22px; }
   .film-bar #film-full { grid-column: 1 / -1; justify-self: start; order: 5; }
   .film-step { order: 4; }
-  .film-notes ol { columns: 1; }
+  .film-notes ol, .film-chapters ol { columns: 1; }
   .profile .portrait { max-width: 420px; }
   .contact { grid-template-columns: minmax(0, 1fr); }
   .feature.wide-right > figure { order: 2; }
