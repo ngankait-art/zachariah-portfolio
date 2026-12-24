@@ -105,34 +105,72 @@
 </header>
 <main id="main">
 
-<section class="opening" aria-label="Introduction and featured animation">
+<section class="opening" aria-label="Introduction and featured animations">
   <div class="stage">
     <div class="wrap opening-copy">
       <h1>Making the physics of <em>extreme environments</em> understandable.</h1>
       <div>
         <p>I do a lot of simulation work, and I love making visualizations that help make complicated physics a little easier to understand.</p>
-        <ul class="links"><li><a href="research/index.html">Explore the research</a></li><li><a id="film-whole" href="#film">Watch the animation</a></li><li><a href="#recipe-to-wafer">Watch the reactor film</a></li></ul>
+        <ul class="links"><li><a href="research/index.html">Explore the research</a></li><li><a id="film-whole" href="#film">Watch the film</a></li></ul>
       </div>
     </div>
-    <div class="film" id="film">
-      <video id="hero-film" muted loop playsinline controls preload="metadata" width="1280" height="720" poster="film-poster.jpg" aria-label="Animation I made in Manim: how a current in a magnetic field spins a gas and separates its isotopes. Silent. A written step-by-step version follows.">
-        <source src="research-animation.mp4" type="video/mp4">
-        <a href="research-animation.mp4">Download the animation</a>
-      </video>
+    <div class="film" id="film" role="group" aria-label="Two animations, side by side">
+      <div class="reel">
+        <video id="hero-reactor" controls playsinline preload="none" width="1920" height="1080" poster="recipe-to-wafer-poster.jpg" data-preview="recipe-to-wafer-preview.mp4" data-length="810" aria-label="From a recipe to a wafer, a narrated film of 13 and a half minutes about our plasma reactor model. English captions are available.">
+          <source src="recipe-to-wafer.mp4" type="video/mp4">
+          <track kind="captions" srclang="en" label="English" src="recipe-to-wafer.vtt">
+          <a href="recipe-to-wafer.mp4">Download the film</a>
+        </video>
+      </div>
+      <div class="reel">
+        <video id="hero-film" muted loop playsinline controls preload="none" width="1280" height="720" poster="film-poster.jpg" data-length="190" aria-label="Animation I made in Manim: how a current in a magnetic field spins a gas and separates its isotopes. Silent. A written step-by-step version follows.">
+          <source src="research-animation.mp4" type="video/mp4">
+          <a href="research-animation.mp4">Download the animation</a>
+        </video>
+      </div>
     </div>
     <div class="film-bar" role="group" aria-label="Animation controls" hidden>
+      <div class="film-pick" role="group" aria-label="Choose an animation">
+        <button id="film-prev" type="button" aria-label="Previous animation">←</button>
+        <button type="button" data-reel="0" aria-pressed="true">Reactor film</button>
+        <button type="button" data-reel="1" aria-pressed="false">Spinning gas</button>
+        <button id="film-next" type="button" aria-label="Next animation">→</button>
+      </div>
+      <button id="film-start" type="button">Play the film with sound</button>
       <button id="film-toggle" type="button">Pause</button>
       <input id="film-seek" type="range" min="0" max="190" step="0.5" value="0" aria-label="Position in the animation">
       <span class="film-time" id="film-time">0:00 / 3:10</span>
+      <button id="film-captions" type="button" aria-pressed="false">Captions</button>
       <button id="film-full" type="button">Full screen</button>
-      <span class="film-step" id="film-step"></span>
+      <span class="film-step" id="film-step">From a recipe to a wafer: why one recipe can etch the center and the edge differently. 13 minutes.</span>
     </div>
   </div>
 </section>
-<section class="film-notes dark" aria-label="About the animation">
+<section class="film-notes dark" aria-label="About the animations">
   <div class="wrap">
-    <details>
-      <summary>What the animation shows, step by step</summary>
+    <details data-reel="0">
+      <summary>Chapters of the reactor film</summary>
+      <ol>
+        <li><button type="button" data-t="0" aria-label="Play from 0:00">0:00</button><span>The two trenches: one recipe, two depths.</span></li>
+        <li><button type="button" data-t="41.2" aria-label="Play from 0:41">0:41</button><span>From a recipe to a physical problem, in sixteen modules.</span></li>
+        <li><button type="button" data-t="80.4" aria-label="Play from 1:20">1:20</button><span>Where the power goes: into the coil, and into the plasma.</span></li>
+        <li><button type="button" data-t="118" aria-label="Play from 1:58">1:58</button><span>Across the gap: a changing current drives a field inside the chamber.</span></li>
+        <li><button type="button" data-t="176.8" aria-label="Play from 2:56">2:56</button><span>One electron, and how collisions let it keep energy.</span></li>
+        <li><button type="button" data-t="229" aria-label="Play from 3:49">3:49</button><span>The crowd: two populations with the same average energy.</span></li>
+        <li><button type="button" data-t="268.8" aria-label="Play from 4:28">4:28</button><span>From collisions to a reaction rate.</span></li>
+        <li><button type="button" data-t="327.8" aria-label="Play from 5:27">5:27</button><span>Stepping back to fluid transport and energy.</span></li>
+        <li><button type="button" data-t="371.6" aria-label="Play from 6:11">6:11</button><span>The fall: ions cross the sheath.</span></li>
+        <li><button type="button" data-t="417.4" aria-label="Play from 6:57">6:57</button><span>The hit: ions and fluorine at the silicon surface.</span></li>
+        <li><button type="button" data-t="458.4" aria-label="Play from 7:38">7:38</button><span>Chemistry: a balance for every species.</span></li>
+        <li><button type="button" data-t="503.4" aria-label="Play from 8:23">8:23</button><span>The hybrid model: full chemistry joined to two-dimensional transport.</span></li>
+        <li><button type="button" data-t="592.2" aria-label="Play from 9:52">9:52</button><span>A model meets a measurement, and where it misses.</span></li>
+        <li><button type="button" data-t="655.4" aria-label="Play from 10:55">10:55</button><span>From fluorine to a trench, the part still to be validated.</span></li>
+        <li><button type="button" data-t="690.8" aria-label="Play from 11:30">11:30</button><span>Hundreds of recipes: a trained network for speed.</span></li>
+        <li><button type="button" data-t="753" aria-label="Play from 12:33">12:33</button><span>Return to the wafer, and the ongoing kinetic work.</span></li>
+      </ol>
+    </details>
+    <details data-reel="1">
+      <summary>What the spinning gas animation shows, step by step</summary>
       <ol>
         <li><button type="button" data-t="0" aria-label="Play from 0:00">0:00</button><span>A current crosses a magnetic field, from an inner rod to an outer shell.</span></li>
         <li><button type="button" data-t="14" aria-label="Play from 0:14">0:14</button><span>The field pushes that current sideways, so the force points around the axis.</span></li>
@@ -150,6 +188,7 @@
         <li><button type="button" data-t="177" aria-label="Play from 2:57">2:57</button><span>The two effects balance, so the gain levels off. The ceiling holds only under stated assumptions.</span></li>
       </ol>
     </details>
+    <p class="film-credit">Scenes marked “schematic” in the reactor film are illustrations, not solver output. Model and data: <a href="https://doi.org/10.1088/1361-6463/ae9f67">Abdelghany, Ngan and Qerimi, J. Phys. D 59, 375103 (2026)</a>. Fluorine measurements: J.&nbsp;J.&nbsp;H.&nbsp;Mettler, PhD dissertation, University of Illinois Urbana-Champaign (2025). <a href="research/digital-twin.html">The research behind the film</a></p>
   </div>
 </section>
 
@@ -165,27 +204,6 @@
       <p class="lead">From microscopy at City University of Hong Kong to fusion materials at UC Berkeley and reactor-scale plasma modeling at the Illinois Plasma Institute, I explore how physical understanding can be turned into useful, testable predictions.</p>
       <ul class="links"><li><a href="Zachariah_Ngan_Academic_CV.pdf" download>Academic CV (PDF)</a></li><li><a href="https://scholar.google.com/citations?user=MtrVfGwAAAAJ">Google Scholar</a></li><li><a href="https://www.linkedin.com/in/zachariah-nuclear/">LinkedIn</a></li><li><a href="https://orcid.org/0000-0002-2434-2043">ORCID</a></li><li><a href="#contact">Contact</a></li></ul>
     </div>
-  </div>
-</section>
-
-<section class="chapter cinema dark" id="recipe-to-wafer" aria-labelledby="recipe-title">
-  <div class="wrap">
-    <div class="chapter-open">
-      <h2 id="recipe-title">From a recipe to a wafer</h2>
-      <div>
-        <p class="lead">Why can the same recipe etch the center of a wafer differently from its edge? This film, which I narrate, follows the question from the coil to single electrons and back to the wafer. 13 minutes.</p>
-        <ul class="links"><li><a href="research/digital-twin.html#film">Chapters and the research behind it</a></li></ul>
-      </div>
-    </div>
-    <figure>
-      <video id="reactor-film" controls playsinline preload="none" width="1920" height="1080" poster="recipe-to-wafer-poster.jpg" aria-label="From a recipe to a wafer, a narrated film of 13 and a half minutes about our plasma reactor model. English captions are available.">
-        <source src="recipe-to-wafer.mp4" type="video/mp4">
-        <track kind="captions" srclang="en" label="English" src="recipe-to-wafer.vtt">
-        <a href="recipe-to-wafer.mp4">Download the film</a>
-      </video>
-      <figcaption>Scenes marked “schematic” in the film are illustrations, not solver output.
-      <span class="credit">Model and data: <a href="https://doi.org/10.1088/1361-6463/ae9f67">Abdelghany, Ngan and Qerimi, J. Phys. D 59, 375103 (2026)</a>. Fluorine measurements: J.&nbsp;J.&nbsp;H.&nbsp;Mettler, PhD dissertation, University of Illinois Urbana-Champaign (2025).</span></figcaption>
-    </figure>
   </div>
 </section>
 
@@ -209,7 +227,7 @@
         <h3><a href="research/digital-twin.html">Plasma digital twins</a></h3>
         <p class="question">Silicon chips are etched in plasmas that are hard to see into.</p>
         <p>Our model solves the reaction chemistry and the two-dimensional transport together, so that neither has to assume the other’s answer. Its predictions were compared with measured fluorine at the wafer.</p>
-        <ul class="links"><li><a href="research/digital-twin.html">How the reactor model works</a></li><li><a href="#recipe-to-wafer">Watch the film</a></li><li><a href="https://doi.org/10.1088/1361-6463/ae9f67">Journal article</a></li></ul>
+        <ul class="links"><li><a href="research/digital-twin.html">How the reactor model works</a></li><li><a href="research/digital-twin.html#film">Watch the film</a></li><li><a href="https://doi.org/10.1088/1361-6463/ae9f67">Journal article</a></li></ul>
       </div>
     </article>
 

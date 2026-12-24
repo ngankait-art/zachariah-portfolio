@@ -57,37 +57,90 @@
 
   /* Opening film ---------------------------------------------------------- */
   function film(section) {
-    const video = $('#hero-film'), box = $('.film'), bar = $('.film-bar'), copy = $('.opening-copy');
-    const toggle = $('#film-toggle'), seek = $('#film-seek'), time = $('#film-time'), step = $('#film-step'), full = $('#film-full');
-    const steps = $$('.film-notes li').map(li => ({ t: +$('button', li).dataset.t, text: $('span', li).textContent, button: $('button', li) }));
+    const box = $('.film'), bar = $('.film-bar'), copy = $('.opening-copy');
+    const start = $('#film-start'), toggle = $('#film-toggle'), seek = $('#film-seek'), time = $('#film-time');
+    const captions = $('#film-captions'), step = $('#film-step'), full = $('#film-full'), about = step.textContent;
     const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-    const length = () => video.duration || 190;
 
-    video.removeAttribute('controls');
+    /* Two reels side by side; the box scrolls sideways and snaps to one. The reactor film
+       opens as a short silent preview, and loads in full only when someone asks for it. */
+    const reels = $$('.reel video', box).map((video, i) => ({
+      video, i, source: $('source', video).src, preview: !!video.dataset.preview, begun: false,
+      length: () => +video.dataset.length,
+      steps: $$(`.film-notes [data-reel="${i}"] li`).map(li => ({ t: +$('button', li).dataset.t, text: $('span', li).textContent, button: $('button', li) }))
+    }));
+    let now = reels[0];
+    reels.forEach(r => r.video.removeAttribute('controls'));
     bar.hidden = false;
 
-    const syncPlay = () => { toggle.textContent = video.paused ? 'Play' : 'Pause'; toggle.setAttribute('aria-label', (video.paused ? 'Play' : 'Pause') + ' the animation'); };
-    const syncTime = () => {
-      const t = video.currentTime;
-      seek.value = t; seek.style.setProperty('--fill', (t / length() * 100) + '%');
+    const sync = () => {
+      const { video, preview, steps, length } = now, t = video.currentTime, what = preview ? ' the preview' : ' the animation';
+      toggle.textContent = video.paused ? 'Play' : 'Pause';
+      if (preview) toggle.textContent += ' preview';
+      toggle.setAttribute('aria-label', (video.paused ? 'Play' : 'Pause') + what);
+      start.hidden = !preview;
+      seek.hidden = time.hidden = full.hidden = preview;
+      captions.hidden = preview || !video.textTracks.length;
+      bar.classList.toggle('is-preview', preview);
+      if (preview) { if (step.textContent !== about) step.textContent = about; return; }
+      seek.max = length(); seek.value = t; seek.style.setProperty('--fill', (t / length() * 100) + '%');
       seek.setAttribute('aria-valuetext', clock(t) + ' of ' + clock(length()));
       time.textContent = clock(t) + ' / ' + clock(length());
-      const now = steps.filter(s => s.t <= t + .05).pop() || steps[0];
-      if (step.textContent !== now.text) step.textContent = now.text;
+      const at = steps.filter(s => s.t <= t + .05).pop() || steps[0];
+      if (step.textContent !== at.text) step.textContent = at.text;
     };
-    const play = () => video.play().catch(syncPlay);
-    toggle.addEventListener('click', () => video.paused ? play() : video.pause());
-    ['play', 'pause'].forEach(e => video.addEventListener(e, syncPlay));
-    ['timeupdate', 'seeked', 'loadedmetadata'].forEach(e => video.addEventListener(e, syncTime));
-    seek.addEventListener('input', () => { video.currentTime = +seek.value; syncTime(); });
-    full.addEventListener('click', () => (video.requestFullscreen || video.webkitEnterFullscreen).call(video));
-    steps.forEach(s => s.button.addEventListener('click', () => { video.currentTime = s.t; play(); showWhole(); }));
+    const play = () => now.video.play().catch(sync);
+    const jump = (video, t) => {
+      const go = () => { video.currentTime = t; };
+      if (video.readyState) go(); else { video.addEventListener('loadedmetadata', go, { once: true }); video.load(); }
+    };
+    const whole = t => {                                    // from the preview to the film itself, with sound
+      const { video } = now;
+      if (now.preview) { now.preview = false; video.loop = false; video.muted = false; video.src = now.source; }
+      jump(video, t); play(); sync();
+    };
+    /* On arrival a reel moves by itself, silently, unless the visitor prefers stillness.
+       The spinning gas opens on the rotating plasma, close to its poster frame. */
+    const arrive = () => {
+      const { video } = now;
+      if (!now.begun) {
+        now.begun = true;
+        if (now.preview) { video.muted = video.loop = true; video.src = video.dataset.preview; }
+        else if (!stillness.matches) { video.muted = true; jump(video, 162); }
+        if (!stillness.matches) play();
+      } else if (video.muted && !stillness.matches) play();
+      sync();
+    };
+    const pick = i => {
+      if (i === now.i) return;
+      now.video.pause(); now = reels[i];
+      $$('.film-pick [data-reel]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.reel === i)));
+      ends(); arrive(); queue();
+    };
+    const ends = () => { $('#film-prev').disabled = now.i === 0; $('#film-next').disabled = now.i === reels.length - 1; };
+    const slide = i => {
+      if (i < 0 || i >= reels.length) return;
+      box.scrollTo({ left: i * box.clientWidth, behavior: stillness.matches ? 'auto' : 'smooth' });
+      pick(i);
+    };
+    let settle = 0;                                         // a swipe counts once it has come to rest
+    box.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => pick(Math.round(box.scrollLeft / box.clientWidth)), 140); }, { passive: true });
+    $('#film-prev').addEventListener('click', () => slide(now.i - 1));
+    $('#film-next').addEventListener('click', () => slide(now.i + 1));
+    $$('.film-pick [data-reel]').forEach(b => b.addEventListener('click', () => slide(+b.dataset.reel)));
 
-    /* Open on the rotating plasma, close to the poster frame, then loop from the start. */
-    let started = false;
-    const begin = () => { if (started || stillness.matches) return; started = true; video.muted = true; video.currentTime = 162; play(); };
-    video.readyState ? begin() : video.addEventListener('loadedmetadata', begin, { once: true });
-    syncPlay(); syncTime();
+    start.addEventListener('click', () => { whole(0); showWhole(); });
+    toggle.addEventListener('click', () => now.video.paused ? play() : now.video.pause());
+    captions.addEventListener('click', () => {
+      const track = now.video.textTracks[0], on = track.mode !== 'showing';
+      track.mode = on ? 'showing' : 'hidden';
+      captions.setAttribute('aria-pressed', String(on));
+    });
+    reels.forEach(r => ['play', 'pause', 'timeupdate', 'seeked', 'loadedmetadata'].forEach(e => r.video.addEventListener(e, () => { if (r === now) sync(); })));
+    seek.addEventListener('input', () => { now.video.currentTime = +seek.value; sync(); });
+    full.addEventListener('click', () => (now.video.requestFullscreen || now.video.webkitEnterFullscreen).call(now.video));
+    document.addEventListener('fullscreenchange', () => reels.forEach(r => { r.video.controls = document.fullscreenElement === r.video; }));
+    reels.forEach(r => r.steps.forEach(s => s.button.addEventListener('click', () => { slide(r.i); whole(s.t); showWhole(); })));
 
     /* Pinned reveal. The film starts whole but smaller, beside the title, its left edge
        feathered. Scrolling lifts the title away, clears the feather and brings the film
@@ -99,7 +152,7 @@
     const measure = () => {
       const css = getComputedStyle(document.documentElement);
       const nav = parseFloat(css.getPropertyValue('--nav')), tier = parseFloat(css.getPropertyValue('--tier'));
-      const W = section.clientWidth, H = innerHeight - nav, barH = 88;
+      const W = section.clientWidth, H = innerHeight - nav, barH = 132;
       const endW = Math.min(W - 48, (H - barH - 20) * 16 / 9), endH = endW * 9 / 16;
       const seen = H - tier;                                  // height visible before the page has moved
       const startW = Math.min(W * .61, (seen - barH - 40) * 16 / 9), startH = startW * 9 / 16;
@@ -116,7 +169,7 @@
       box.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${w / g.end.w})`;
       const veil = clamp(1 - p / .55);
       box.style.maskImage = box.style.webkitMaskImage = veil > 0
-        ? `linear-gradient(90deg, rgb(0 0 0 / ${1 - .7 * veil}) 0%, #000 ${13 * veil}%)` : 'none';
+        ? `linear-gradient(90deg, rgb(0 0 0 / ${1 - (now.i ? .7 : 1) * veil}) 0%, #000 ${(now.i ? 13 : 24) * veil}%)` : 'none';
       bar.style.width = w + 'px';
       bar.style.transform = `translate3d(${x}px, ${y + w * 9 / 16 + 4}px, 0)`;
       const gone = clamp(p / .36);
@@ -133,18 +186,19 @@
         if (!pinned) [box, bar, copy].forEach(el => el.removeAttribute('style'));
       }
       if (pinned) { measure(); paint(); }
+      box.scrollLeft = now.i * box.clientWidth;
     };
     function showWhole() {
       const top = pinned ? g.run + 4 : box.getBoundingClientRect().top + scrollY - 70;
       scrollTo({ top, behavior: stillness.matches ? 'auto' : 'smooth' });
     }
-    $('#film-whole').addEventListener('click', e => { e.preventDefault(); showWhole(); });
+    $('#film-whole').addEventListener('click', e => { e.preventDefault(); slide(0); if (now.preview) whole(0); else play(); showWhole(); });
     copy.addEventListener('focusin', () => { if (pinned && scrollY > g.run * .3 && copy.matches(':has(:focus-visible)')) scrollTo({ top: 0 }); });
     addEventListener('scroll', queue, { passive: true });
     addEventListener('resize', arrange);
     roomy.addEventListener('change', arrange);
-    stillness.addEventListener('change', () => { if (stillness.matches) video.pause(); arrange(); });
-    arrange();
+    stillness.addEventListener('change', () => { if (stillness.matches) now.video.pause(); arrange(); });
+    arrange(); ends(); arrive();
   }
 
   /* Illustrative reactor ----------------------------------------------------
