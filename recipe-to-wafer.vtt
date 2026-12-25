@@ -363,281 +363,281 @@ But where did all that fluorine come from? For that,
 07:34.427 --> 07:37.207
 we need to follow the chemistry back into the plasma.
 
-07:39.833 --> 07:44.623
+07:39.833 --> 07:45.193
 Here is one example: an electron collides with SF₆ and releases a fluorine atom.
 
-07:45.073 --> 07:49.683
+07:45.643 --> 07:50.243
 That fluorine atom might travel toward the wafer, react with another species,
 
-07:50.043 --> 07:51.703
+07:50.613 --> 07:52.273
 or be lost at a chamber wall.
 
-07:52.703 --> 07:57.573
+07:53.273 --> 07:58.613
 For every species, write a balance: reactions producing it contribute positively,
 
-07:58.113 --> 08:01.813
+07:59.153 --> 08:02.833
 those consuming it negatively. Add transport and wall losses.
 
-08:02.413 --> 08:04.403
+08:03.443 --> 08:05.443
 Because species take part in multiple reactions,
 
-08:04.763 --> 08:07.223
+08:05.803 --> 08:08.223
 changing one reaction can alter the entire network.
 
-08:08.223 --> 08:10.623
+08:09.223 --> 08:11.623
 This is the thirteenth module in our roadmap,
 
-08:11.223 --> 08:13.893
+08:12.223 --> 08:14.903
 and it is where much of our published work is concentrated.
 
-08:14.793 --> 08:17.613
+08:15.803 --> 08:18.623
 The difficulty is not merely writing down these equations.
 
-08:18.023 --> 08:22.203
+08:19.033 --> 08:23.213
 It is solving them in a way that preserves the information we actually need.
 
-08:23.900 --> 08:25.660
+08:24.900 --> 08:26.660
 Imagine two possible approaches.
 
-08:26.360 --> 08:29.430
+08:27.360 --> 08:30.430
 The first solves the complete reaction network in every cell.
 
-08:30.180 --> 08:33.940
+08:31.180 --> 08:34.940
 It preserves spatial information at a substantial computational cost.
 
-08:34.940 --> 08:39.540
+08:35.940 --> 08:40.540
 At the other extreme, a zero-dimensional or global model averages over the reactor.
 
-08:40.220 --> 08:43.470
+08:41.220 --> 08:44.470
 It efficiently describes global chemistry but cannot directly tell us
 
-08:43.630 --> 08:46.910
+08:44.630 --> 08:47.910
 whether the fluorine density differs between the wafer center and edge.
 
-08:47.910 --> 08:50.450
+08:48.910 --> 08:51.450
 That is precisely the information we set out to find.
 
-08:52.067 --> 08:55.217
+08:53.067 --> 08:56.217
 The approach our team took was to combine the two descriptions.
 
-08:56.117 --> 08:59.357
+08:57.117 --> 09:00.357
 Keep the full reaction network in a volume-averaged model,
 
-09:00.107 --> 09:01.677
+09:01.107 --> 09:02.677
 while using a two-dimensional,
 
-09:01.677 --> 09:04.767
+09:02.677 --> 09:05.767
 axisymmetric description for the fields and spatial transport.
 
-09:05.767 --> 09:07.457
+09:06.767 --> 09:08.457
 The two parts are not independent.
 
-09:08.357 --> 09:12.497
+09:09.357 --> 09:13.497
 The circuit and spatial calculation send back the fraction of RF power absorbed
 
-09:12.497 --> 09:13.207
+09:13.497 --> 09:14.207
 by the plasma.
 
-09:14.107 --> 09:18.167
+09:15.107 --> 09:19.167
 The global chemistry returns the negative-ion-to-electron ratio and the density
 
-09:18.167 --> 09:20.097
+09:19.167 --> 09:21.097
 of long-lived excited argon atoms.
 
-09:21.297 --> 09:25.647
+09:22.297 --> 09:26.647
 Each solve informs the next, until the coupled solution is consistent.
 
-09:27.047 --> 09:29.037
+09:28.047 --> 09:30.037
 We retain the spatial variation that matters
 
-09:29.197 --> 09:31.657
+09:30.197 --> 09:32.657
 while approximating the complete chemistry globally.
 
-09:32.657 --> 09:35.687
+09:33.657 --> 09:36.687
 Our team developed and tested that approach together.
 
-09:36.437 --> 09:37.957
+09:37.437 --> 09:38.957
 In a representative coupled run,
 
-09:38.527 --> 09:42.927
+09:39.527 --> 09:43.927
 the calculation took about 157 seconds on a single CPU core.
 
-09:43.827 --> 09:47.467
+09:44.827 --> 09:48.467
 That is not a measured speedup against a full spatial chemistry network;
 
-09:47.957 --> 09:50.477
+09:48.957 --> 09:51.477
 it is the runtime of this reference calculation.
 
-09:52.700 --> 09:57.010
+09:53.700 --> 09:58.010
 Of course, even a numerically consistent calculation can be wrong about reality.
 
-09:57.910 --> 10:02.180
+09:58.910 --> 10:03.180
 To find out, we compared predictions of atomic fluorine near the wafer
 
-10:02.340 --> 10:04.080
+10:03.340 --> 10:05.080
 with spatially resolved measurements.
 
-10:05.080 --> 10:07.130
+10:06.080 --> 10:08.130
 Trace a line from center to edge.
 
-10:08.030 --> 10:10.360
+10:09.030 --> 10:11.360
 Divide each profile by its own center value
 
-10:10.360 --> 10:13.560
+10:11.360 --> 10:14.560
 to compare radial variation independently of absolute scale.
 
-10:14.560 --> 10:18.460
+10:15.560 --> 10:19.460
 The calculation predicts a drop of roughly fifty-five to sixty percent,
 
-10:18.820 --> 10:22.630
+10:19.820 --> 10:23.630
 while the measurements fall by roughly sixty-seven to seventy-five percent.
 
-10:23.530 --> 10:25.680
+10:24.530 --> 10:26.680
 So the model captures the direction of the change,
 
-10:26.090 --> 10:28.670
+10:27.090 --> 10:29.670
 but the measured profile declines more strongly.
 
-10:29.670 --> 10:32.100
+10:30.670 --> 10:33.100
 Normalizing has hidden another important question:
 
-10:32.710 --> 10:35.550
+10:33.710 --> 10:36.550
 how much fluorine was at the center in the first place?
 
-10:36.450 --> 10:39.430
+10:37.450 --> 10:40.430
 The calibrated mixture agreed within about twenty percent,
 
-10:39.890 --> 10:44.130
+10:40.890 --> 10:45.130
 but for a mixture held out of calibration the prediction was roughly one and a half
 
-10:44.130 --> 10:45.650
+10:45.130 --> 10:46.650
 to two times the measurement.
 
-10:46.650 --> 10:49.870
+10:47.650 --> 10:50.870
 That difference constrains which approximations we should improve.
 
-10:50.770 --> 10:53.930
+10:51.770 --> 10:54.930
 A useful model also reveals the limits of its own description.
 
-10:55.900 --> 10:58.360
+10:56.900 --> 10:59.360
 We have not yet answered the opening question completely.
 
-10:59.260 --> 11:03.810
+11:00.260 --> 11:04.810
 The quantity we have predicted is fluorine density, not the final depth of a trench.
 
-11:04.810 --> 11:08.060
+11:05.810 --> 11:09.060
 To connect them, we need species and ion fluxes,
 
-11:08.810 --> 11:11.760
+11:09.810 --> 11:12.760
 surface reactions and the resulting material evolution.
 
-11:12.760 --> 11:15.980
+11:13.760 --> 11:16.980
 The etch-profile module is intended to connect these processes,
 
-11:15.980 --> 11:19.300
+11:16.980 --> 11:20.300
 explaining how the same recipe can produce different outcomes
 
-11:19.300 --> 11:20.530
+11:20.300 --> 11:21.530
 at different locations.
 
-11:21.530 --> 11:24.410
+11:22.530 --> 11:25.410
 Our published work establishes one part of this chain.
 
-11:25.160 --> 11:29.470
+11:26.160 --> 11:30.470
 A quantitatively validated prediction of the final feature is a subsequent goal.
 
-11:31.300 --> 11:32.770
+11:32.300 --> 11:33.770
 Now there is a second problem.
 
-11:33.500 --> 11:36.300
+11:34.500 --> 11:37.300
 Suppose we want to explore not one recipe but hundreds.
 
-11:37.300 --> 11:41.280
+11:38.300 --> 11:42.280
 Our team generated two hundred and twenty simulated recipes for a neural network,
 
-11:41.960 --> 11:45.140
+11:42.960 --> 11:46.140
 with thirty-three complete recipes held back for validation.
 
-11:45.730 --> 11:49.490
+11:46.730 --> 11:50.490
 It learns how operating conditions and location relate to calculated fluorine
 
-11:49.490 --> 11:50.900
+11:50.490 --> 11:51.900
 and SF₆ densities.
 
-11:52.467 --> 11:55.597
+11:53.467 --> 11:56.597
 Instead of performing that chemistry and transport calculation every time,
 
-11:56.057 --> 11:59.177
+11:57.057 --> 12:00.177
 we can ask the trained network to produce approximate maps.
 
-12:00.077 --> 12:02.767
+12:01.077 --> 12:03.767
 For a representative recipe on NCSA Delta,
 
-12:03.517 --> 12:06.847
+12:04.517 --> 12:07.847
 both maps were predicted in about seven milliseconds on a GPU,
 
-12:07.157 --> 12:10.707
+12:08.157 --> 12:11.707
 compared with about twelve seconds for the standalone CPU chemistry
 
-12:10.707 --> 12:11.847
+12:11.707 --> 12:12.847
 and transport calculation.
 
-12:12.847 --> 12:14.447
+12:13.847 --> 12:15.447
 For that specific comparison,
 
-12:15.107 --> 12:18.007
+12:16.107 --> 12:19.007
 the speedup was around seventeen hundred and fifty times.
 
-12:18.627 --> 12:22.067
+12:19.627 --> 12:23.067
 It does not mean the entire digital twin runs seventeen hundred
 
-12:22.067 --> 12:23.377
+12:23.067 --> 12:24.377
 and fifty times faster.
 
-12:24.377 --> 12:28.447
+12:25.377 --> 12:29.447
 We must test the network against the solver, and the solver against measurements.
 
-12:29.147 --> 12:31.397
+12:30.147 --> 12:32.397
 Neither comparison substitutes for the other.
 
-12:33.467 --> 12:37.347
+12:34.467 --> 12:38.347
 The goal is a virtual experiment: screen possible recipes,
 
-12:37.687 --> 12:39.767
+12:38.687 --> 12:40.767
 study promising ones with physics,
 
-12:40.517 --> 12:42.967
+12:41.517 --> 12:43.967
 and bring the best questions back to the real machine.
 
-12:43.967 --> 12:46.537
+12:44.967 --> 12:47.537
 My ongoing work takes us back to the electrons.
 
-12:47.437 --> 12:50.527
+12:48.437 --> 12:51.527
 I have been developing a particle-based electron kinetics workflow,
 
-12:51.067 --> 12:53.397
+12:52.067 --> 12:54.397
 including collision and attachment processes,
 
-12:53.917 --> 12:58.037
+12:54.917 --> 12:59.037
 to explore effects that are difficult to resolve using averaged descriptions alone.
 
-12:58.937 --> 13:00.767
+12:59.937 --> 13:01.767
 The next step is to establish how
 
-13:00.767 --> 13:04.027
+13:01.767 --> 13:05.027
 that additional kinetic information improves the coupled model.
 
-13:05.667 --> 13:08.637
+13:06.667 --> 13:09.637
 We are connecting individual collisions to a macroscopic reactor,
 
-13:09.007 --> 13:11.317
+13:10.007 --> 13:12.317
 and eventually to a microscopic feature.
 
-13:12.217 --> 13:13.787
+13:13.217 --> 13:14.787
 Return to those two trenches.
 
-13:14.587 --> 13:16.337
+13:15.587 --> 13:17.337
 The ambition isn't just to simulate them.
 
-13:16.887 --> 13:20.947
+13:17.887 --> 13:21.947
 It is to explain why they differ and understand what changes might make them agree.
